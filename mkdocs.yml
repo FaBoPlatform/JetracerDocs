@@ -62,6 +62,11 @@ nav:
     - Wi-Fi設定（旧製品・JR1）: '03.設定/01.intro(JR1).md'
   - 4.Quick Start:
     - 基本編: "quick/01.intro.md"
+    - E2E 自動運転の始まり: "quick/02.e2e_dave2.md"
+    - E2E AI RCカーの始まり: "quick/03.e2e_donkeycar.md"
+    - GTC2019 JetBot公開: "quick/04.jetbot_gtc2019.md"
+    - E2E JetRacer: "quick/05.e2e_jetracer.md"
+    - E2E 自動運転の進化: "quick/06.e2e_evolution.md"
   - 5.学習と走行:
     - 使用するNotebook: "04.学習/01.notebooks.md"
     - PWMの設定: "04.学習/02.pwm.md"
