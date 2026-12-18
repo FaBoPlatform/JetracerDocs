@@ -1,4 +1,5 @@
 site_name: FaBo JetRacer Docs
+site_url: https://jetracer.fabo.io/
 theme:
     name: material
     custom_dir: 'theme'
