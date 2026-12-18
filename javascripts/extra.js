@@ -1,5 +1,7 @@
 window.onload = function() {
-    var tag = document.getElementsByTagName('img');
+    // 置き換えで要素数が変わっても飛ばさないよう、配列にコピーしてから処理する
+    // （1ページに YOUTUBE を複数置いても、すべて埋め込みに変換される）
+    var tag = Array.prototype.slice.call(document.getElementsByTagName('img'));
     for (var i = 0; i < tag.length; i++) {
         if(tag[i].alt == "YOUTUBE") {
         	var src = tag[i].src;

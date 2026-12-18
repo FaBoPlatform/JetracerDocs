@@ -1,0 +1,4109 @@
+
+<!doctype html>
+<html lang="ja" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://jetracer.fabo.io/quick/06.e2e_evolution/">
+      
+      
+        <link rel="prev" href="../05.e2e_jetracer/">
+      
+      
+        <link rel="next" href="../../04.%E5%AD%A6%E7%BF%92/01.notebooks/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>E2E 自動運転の進化 - FaBo JetRacer Docs</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    
+      <link rel="stylesheet" href="../../css/version-select.css">
+    
+      <link rel="stylesheet" href="../../css/custom.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="green" data-md-color-accent="black">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#e2e" class="md-skip">
+          コンテンツにスキップ
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="ヘッダー">
+    <a href="../.." title="FaBo JetRacer Docs" class="md-header__button md-logo" aria-label="FaBo JetRacer Docs" data-md-component="logo">
+      
+  <img src="../../logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            FaBo JetRacer Docs
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              E2E 自動運転の進化
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="ナビゲーション" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="FaBo JetRacer Docs" class="md-nav__button md-logo" aria-label="FaBo JetRacer Docs" data-md-component="logo">
+      
+  <img src="../../logo.png" alt="logo">
+
+    </a>
+    FaBo JetRacer Docs
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../00.%E3%81%AF%E3%81%98%E3%82%81%E3%81%AB/start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.はじめに
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.組立
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    2.組立
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01.%E7%B5%84%E3%81%BF%E7%AB%8B%E3%81%A6/01.check/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    型番の確認
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JR2025-R
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    JR2025-R
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01.%E7%B5%84%E3%81%BF%E7%AB%8B%E3%81%A6/race_edition/01.bom_RaceEdition_01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    部品リスト
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01.%E7%B5%84%E3%81%BF%E7%AB%8B%E3%81%A6/race_edition/02.build_Race_JR2005_01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    組立手順
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JR2-S-N-A
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    JR2-S-N-A
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01.%E7%B5%84%E3%81%BF%E7%AB%8B%E3%81%A6/race_edition/01.bom_RaceEdition_02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    部品リスト
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01.%E7%B5%84%E3%81%BF%E7%AB%8B%E3%81%A6/race_edition/02.build_Race_JR2005_02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    組立手順
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JR2025-B
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    JR2025-B
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01.%E7%B5%84%E3%81%BF%E7%AB%8B%E3%81%A6/basic_edition/01.bom_BasicEdition_01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    部品リスト
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01.%E7%B5%84%E3%81%BF%E7%AB%8B%E3%81%A6/basic_edition/02.build_Basic_JR2005_01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    組立手順
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JR1_S_C_F
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    JR1_S_C_F
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01.%E7%B5%84%E3%81%BF%E7%AB%8B%E3%81%A6/carbon_edition/JR1_S_C_F/07.bom_CarbonEdition_F/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    部品リスト
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01.%E7%B5%84%E3%81%BF%E7%AB%8B%E3%81%A6/carbon_edition/JR1_S_C_F/08.build_Carbon_F/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    組立手順
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JR1_S_C_E
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    JR1_S_C_E
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01.%E7%B5%84%E3%81%BF%E7%AB%8B%E3%81%A6/carbon_edition/JR1_S_C_E/07.bom_CarbonEdition_E/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    部品リスト
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01.%E7%B5%84%E3%81%BF%E7%AB%8B%E3%81%A6/carbon_edition/JR1_S_C_E/08.build_Carbon_E/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    組立手順
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JR1_S_C_D
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    JR1_S_C_D
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01.%E7%B5%84%E3%81%BF%E7%AB%8B%E3%81%A6/carbon_edition/JR1_S_C_D/07.bom_CarbonEdition_D/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    部品リスト
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01.%E7%B5%84%E3%81%BF%E7%AB%8B%E3%81%A6/carbon_edition/JR1_S_C_D/08.build_Carbon_D/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    組立手順
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_8" id="__nav_3_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JR1_S_C_C
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    JR1_S_C_C
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01.%E7%B5%84%E3%81%BF%E7%AB%8B%E3%81%A6/carbon_edition/JR1_S_C_C/07.bom_CarbonEdition_C/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    部品リスト
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01.%E7%B5%84%E3%81%BF%E7%AB%8B%E3%81%A6/carbon_edition/JR1_S_C_C/08.build_Carbon_C/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    組立手順
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_9" id="__nav_3_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JR1_S_C_B
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    JR1_S_C_B
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01.%E7%B5%84%E3%81%BF%E7%AB%8B%E3%81%A6/carbon_edition/JR1_S_C_B/07.bom_CarbonEdition_B/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    部品リスト
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01.%E7%B5%84%E3%81%BF%E7%AB%8B%E3%81%A6/carbon_edition/JR1_S_C_B/08.build_Carbon_B/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    組立手順
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_10" id="__nav_3_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JR1_S_C
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    JR1_S_C
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01.%E7%B5%84%E3%81%BF%E7%AB%8B%E3%81%A6/carbon_edition/JR1_S_C/05.bom_CarbonEdition/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    部品リスト
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01.%E7%B5%84%E3%81%BF%E7%AB%8B%E3%81%A6/carbon_edition/JR1_S_C/06.build_Carbon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    組立手順
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_11" id="__nav_3_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    旧式
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    旧式
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01.%E7%B5%84%E3%81%BF%E7%AB%8B%E3%81%A6/old/00.bom/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    部品リスト
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01.%E7%B5%84%E3%81%BF%E7%AB%8B%E3%81%A6/old/01.build2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    組立手順
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.設定
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    3.設定
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03.%E8%A8%AD%E5%AE%9A/02.intro%28JR2025%29/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Wi-Fi設定（現行製品・JR2025）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03.%E8%A8%AD%E5%AE%9A/01.intro%28JR1%29/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Wi-Fi設定（旧製品・JR1）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.Quick Start
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    4.Quick Start
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01.intro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    基本編
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02.e2e_dave2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    E2E 自動運転の始まり
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03.e2e_donkeycar/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    E2E AI RCカーの始まり
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04.jetbot_gtc2019/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GTC2019 JetBot公開
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05.e2e_jetracer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    E2E JetRacer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    E2E 自動運転の進化
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    E2E 自動運転の進化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1分でわかる解説動画
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#e2e_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        自動運転 E2E モデルの進化
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bev" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BEV 特徴量とは
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bevformer-bev-2022" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BEVFormer：カメラ画像から BEV を作る（2022年）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uniad120222023" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UniAD：認識・予測・計画を1つに（2022〜2023年）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vad2023" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VAD：ベクトル表現で軽く、速く（2023年）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nuscenes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        データセット nuScenes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        各社の取り組み
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="各社の取り組み">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#e2e_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        東京を E2E で走る映像
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#uniad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UniAD の解説（英語）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        現在のまとめ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#jetracer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JetRacer とのつながり
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        参考資料
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5.学習と走行
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    5.学習と走行
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04.%E5%AD%A6%E7%BF%92/01.notebooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    使用するNotebook
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04.%E5%AD%A6%E7%BF%92/02.pwm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PWMの設定
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04.%E5%AD%A6%E7%BF%92/09.recordCamera/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    走行録画
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04.%E5%AD%A6%E7%BF%92/03.filecut/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    画像カット
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04.%E5%AD%A6%E7%BF%92/03.interactive_regression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    アノテーションと学習
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04.%E5%AD%A6%E7%BF%92/04.optimize_model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TensorRTへの変換
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04.%E5%AD%A6%E7%BF%92/05.run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    自動走行
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04.%E5%AD%A6%E7%BF%92/08.googleColab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    クラウドによる学習
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04.%E5%AD%A6%E7%BF%92/10.transmitterSignal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    受信機信号計測
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04.%E5%AD%A6%E7%BF%92/11.makeMovie/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    検証動画作成
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04.%E5%AD%A6%E7%BF%92/07.remark/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    アノテーション
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04.%E5%AD%A6%E7%BF%92/12.EnvironmentalJudgment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    環境情報判断
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6.Orin Nano
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    6.Orin Nano
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../orin/01.sd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SDカードの焼込
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../orin/02.install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    JetRacerの構築
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7.その他
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    7.その他
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sd_fabo/01.image/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SDカードの焼込
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_2" id="__nav_8_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SDカードの新規作成
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    SDカードの新規作成
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sd_new/01.jetpack46/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SDカードの焼込
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sd_new/02.setting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    初期設定
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sd_new/03.wifi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Wi-Fiの設定
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sd_new/04.jetcard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    パッケージの作成
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sd_new/05.nx/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    NXへの対応
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_3" id="__nav_8_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    イメージの作成
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    イメージの作成
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sd_write/01.save/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    事前処理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sd_write/02.dd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SDカードからイメージ抜出し
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sd_write/03.parted/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SDカード用圧縮イメージ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_4" id="__nav_8_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    拡張ルーター(旧式)
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    拡張ルーター(旧式)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../network/01.router/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    設定
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../network/04.connect/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    接続
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_5" id="__nav_8_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Wi-Fi関連
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Wi-Fi関連
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sd_fabo/02.wifi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Wi-Fiの設定
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../network/00.layout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ネットワーク構成
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../network/02.ifconfig/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    割振られたIPの確認
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../network/03.8265/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8265経由で接続
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_6" id="__nav_8_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    各種Tips
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    各種Tips
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tips/01.tips/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tips
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tips/02.wificonectionhadling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    接続トラブル
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tips/03.fancontrol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CPU FAN制御方法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8.単体パーツ情報
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    8.単体パーツ情報
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_9_1" id="__nav_9_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ControllerBoard
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ControllerBoard
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../parts/jr612030008/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    612 Jetracer Rev3.0.8
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../parts/01.jr612030002/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    612 Jetracer Rev3.0.0,1,2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../parts/02.jr612030004/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    612 Jetracer Rev3.0,4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../parts/jr612020029/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    612 Jetracer Rev2.0.29
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../parts/Firmware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    XIAO Firmwareの更新
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1分でわかる解説動画
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#e2e_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        自動運転 E2E モデルの進化
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bev" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BEV 特徴量とは
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bevformer-bev-2022" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BEVFormer：カメラ画像から BEV を作る（2022年）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uniad120222023" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UniAD：認識・予測・計画を1つに（2022〜2023年）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vad2023" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        VAD：ベクトル表現で軽く、速く（2023年）
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nuscenes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        データセット nuScenes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        各社の取り組み
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="各社の取り組み">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#e2e_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        東京を E2E で走る映像
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#uniad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UniAD の解説（英語）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        現在のまとめ
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#jetracer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JetRacer とのつながり
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        参考資料
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="e2e">E2E 自動運転の進化</h1>
+<h2 id="1">1分でわかる解説動画</h2>
+<video class="tutorial-video" controls preload="none" playsinline poster="../video/e2e_evolution.jpg" style="width:100%;max-width:960px;border-radius:8px;">
+  <source src="../video/e2e_evolution.mp4" type="video/mp4">
+</video>
+
+<p>DAVE-2 から JetRacer までの E2E は、「1台のカメラの画像から、CNN でハンドル操作を出す」ものでした。</p>
+<p>2022年ごろから、実車の自動運転の世界は大きく形を変えます。キーワードは <strong>BEV（鳥瞰図）特徴量</strong> と <strong>Transformer</strong> です。</p>
+<p><img alt="" src="../img/e2e/timeline_bev.png" /></p>
+<h2 id="e2e_1">自動運転 E2E モデルの進化</h2>
+<p><img alt="" src="../img/e2e/e2e_evolution_slide.jpg" /></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: left;">2016〜2021年</th>
+<th style="text-align: left;">2022年〜</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">呼び方</td>
+<td style="text-align: left;">画像・軌跡中心の E2E</td>
+<td style="text-align: left;">BEV・シーン中心の E2E</td>
+</tr>
+<tr>
+<td style="text-align: left;">推論のもとになるもの</td>
+<td style="text-align: left;">画像やセンサーの特徴量</td>
+<td style="text-align: left;">BEV（Bird's Eye View：鳥瞰図）特徴量</td>
+</tr>
+<tr>
+<td style="text-align: left;">モデルの中心</td>
+<td style="text-align: left;">CNN</td>
+<td style="text-align: left;">Transformer</td>
+</tr>
+<tr>
+<td style="text-align: left;">カメラ</td>
+<td style="text-align: left;">1個</td>
+<td style="text-align: left;">6〜10個（車の全周）</td>
+</tr>
+<tr>
+<td style="text-align: left;">例</td>
+<td style="text-align: left;">DAVE-2、Donkey Car、JetRacer</td>
+<td style="text-align: left;">BEVFormer、UniAD、VAD</td>
+</tr>
+</tbody>
+</table>
+<h2 id="bev">BEV 特徴量とは</h2>
+<p>BEV は Bird's Eye View の略で、<strong>鳥の目線で真上から見た図</strong> のことです。</p>
+<p>車の前後左右に付けた複数のカメラは、それぞれ別の方向を、別の見え方で写しています。そのままでは、右前のカメラに写った車と、前のカメラに写った車が同じ車なのか、自分からどれくらい離れているのかを扱いにくいのです。</p>
+<p>そこで、すべてのカメラの情報を、<strong>自分の車を中心にした、1枚の「上から見た地図」のような特徴</strong> にまとめます。これが BEV 特徴量です。</p>
+<p><img alt="" src="../img/e2e/bev_concept.png" /></p>
+<p>BEV にまとめると、次のような良いことがあります。</p>
+<ul>
+<li>物体の <strong>位置と大きさ</strong> を、そのまま地図の上の位置と大きさとして扱える</li>
+<li>複数のカメラの情報を、同じ座標の上で <strong>1つに統合</strong> できる</li>
+<li>物体の検出、地図の認識、動きの予測、走る経路の計画を、<strong>同じ特徴の上で</strong> 行える</li>
+</ul>
+<h2 id="bevformer-bev-2022">BEVFormer：カメラ画像から BEV を作る（2022年）</h2>
+<p><strong>BEVFormer</strong> は、南京大学・上海 AI ラボ・香港大学の研究チームが2022年3月に発表し、国際会議 ECCV 2022 に採択された手法です。カメラ画像だけから、Transformer を使って BEV 特徴量を作ります。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">しくみ</th>
+<th style="text-align: left;">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">BEV クエリ</td>
+<td style="text-align: left;">BEV の地図をマス目に区切り、マスごとに「ここには何がある？」と問い合わせる。nuScenes での実験では 200×200 マス、車の前後左右 51.2m の範囲（1マスは約0.5m）</td>
+</tr>
+<tr>
+<td style="text-align: left;">空間方向のアテンション</td>
+<td style="text-align: left;">それぞれのマスが、対応するカメラ画像の領域から特徴を集める</td>
+</tr>
+<tr>
+<td style="text-align: left;">時間方向のアテンション</td>
+<td style="text-align: left;">1つ前の時刻の BEV も参照する。物体の速度や、見えにくい物体をとらえやすくなる</td>
+</tr>
+</tbody>
+</table>
+<p>BEVFormer は、nuScenes のテストセットで、3D 物体検出の評価指標（NDS）56.9% を記録しました。それまでの最良の手法を 9.0 ポイント上回り、LiDAR（レーザーで距離を測るセンサー）を使う基準の手法に並ぶ性能です。<strong>カメラだけでも、ここまでできる</strong> ことを示しました。</p>
+<h2 id="uniad120222023">UniAD：認識・予測・計画を1つに（2022〜2023年）</h2>
+<p>BEVFormer は、まわりを「認識する」ための技術でした。</p>
+<p><strong>UniAD</strong>（論文名は Planning-oriented Autonomous Driving）は、その BEV 特徴量を土台にして、<strong>認識から運転の計画までを1つのネットワークにまとめた</strong> モデルです。上海 AI ラボ（OpenDriveLab）・武漢大学・SenseTime の研究チームが2022年12月に発表し、コンピュータビジョンのトップ会議 <strong>CVPR 2023 で最優秀論文賞（Best Paper Award）</strong> を受賞しました。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">モジュール</th>
+<th style="text-align: left;">役割</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">BEV エンコーダ（BEVFormer）</td>
+<td style="text-align: left;">カメラ画像から BEV 特徴量を作る</td>
+</tr>
+<tr>
+<td style="text-align: left;">TrackFormer</td>
+<td style="text-align: left;">まわりの車や人を検出して、追跡する</td>
+</tr>
+<tr>
+<td style="text-align: left;">MapFormer</td>
+<td style="text-align: left;">車線や道路の境界など、地図の要素を認識する</td>
+</tr>
+<tr>
+<td style="text-align: left;">MotionFormer</td>
+<td style="text-align: left;">まわりの車や人が、これからどう動くかを予測する</td>
+</tr>
+<tr>
+<td style="text-align: left;">OccFormer</td>
+<td style="text-align: left;">将来、どの場所が物体でふさがれるかを予測する</td>
+</tr>
+<tr>
+<td style="text-align: left;">Planner</td>
+<td style="text-align: left;">自分の車が、これから走る経路を計画する</td>
+</tr>
+</tbody>
+</table>
+<p>これらの機能を別々に作ってつなぐと、前の段階の誤差が後ろに積み重なり、機能どうしの連携もうまくいきません。UniAD は、すべてのタスクが <strong>最終目標である「計画」の役に立つように</strong>、まとめて学習させます。これが論文名の「Planning-oriented（計画指向）」の意味です。</p>
+<p>DAVE-2 の E2E は、画像からいきなりハンドル操作を出すので、途中で AI が何を見ているのかが分かりにくいものでした。UniAD は、途中の「検出」「地図」「予測」の結果も出力するので、判断の様子を確認しやすくなっています。</p>
+<h2 id="vad2023">VAD：ベクトル表現で軽く、速く（2023年）</h2>
+<p>UniAD などの手法は、まわりの様子をマス目ごとに細かく予測します。そのため、計算が重いという課題がありました。</p>
+<p><strong>VAD</strong>（Vectorized Scene Representation for Efficient Autonomous Driving）は、華中科技大学と Horizon Robotics（地平線）の研究チームが2023年3月に発表し、ICCV 2023 に採択されたモデルです。シーン全体を、マス目の塗りつぶしではなく、<strong>点と線＝ベクトル</strong> で表します。</p>
+<ul>
+<li>車線や道路の境界 → 線（点の並び）</li>
+<li>まわりの車の、これからの動き → 軌跡（点の並び）</li>
+<li>自分の車の計画 → 軌跡（点の並び）</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">モデル</th>
+<th style="text-align: left;">計画の誤差（平均）</th>
+<th style="text-align: left;">衝突率（平均）</th>
+<th style="text-align: left;">処理速度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">UniAD</td>
+<td style="text-align: left;">1.03m</td>
+<td style="text-align: left;">0.31%</td>
+<td style="text-align: left;">1.8 FPS</td>
+</tr>
+<tr>
+<td style="text-align: left;">VAD-Base</td>
+<td style="text-align: left;">0.72m</td>
+<td style="text-align: left;">0.22%</td>
+<td style="text-align: left;">4.5 FPS（UniAD の2.5倍）</td>
+</tr>
+<tr>
+<td style="text-align: left;">VAD-Tiny</td>
+<td style="text-align: left;">0.78m</td>
+<td style="text-align: left;">0.38%</td>
+<td style="text-align: left;">16.8 FPS（UniAD の9.3倍）</td>
+</tr>
+</tbody>
+</table>
+<p>（VAD の論文と公式リポジトリによる、nuScenes での比較）</p>
+<p>VAD は、UniAD より計画の誤差と衝突率を減らしながら、2.5倍の速さで動きました。軽量版の VAD-Tiny は 9.3倍です。実際の車に載せるには速さが欠かせないので、これは大きな前進でした。</p>
+<p><img alt="" src="../img/e2e/bev_models.png" /></p>
+<h2 id="nuscenes">データセット nuScenes</h2>
+<p>BEVFormer、UniAD、VAD は、いずれも <strong>nuScenes（ニューシーンズ）</strong> というデータセットで学習・評価されています。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">項目</th>
+<th style="text-align: left;">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">作成</td>
+<td style="text-align: left;">nuTonomy（Aptiv グループの自動運転企業）。2019年3月に全データを公開</td>
+</tr>
+<tr>
+<td style="text-align: left;">収集場所</td>
+<td style="text-align: left;">米国ボストンと、シンガポール</td>
+</tr>
+<tr>
+<td style="text-align: left;">シーン数</td>
+<td style="text-align: left;">1,000シーン（1シーンは20秒）</td>
+</tr>
+<tr>
+<td style="text-align: left;">センサー</td>
+<td style="text-align: left;">カメラ6台、レーダー5台、LiDAR 1台（車の全周 360°をカバー）</td>
+</tr>
+<tr>
+<td style="text-align: left;">車両</td>
+<td style="text-align: left;">Renault Zoe（電気自動車）2台</td>
+</tr>
+<tr>
+<td style="text-align: left;">データ量</td>
+<td style="text-align: left;">カメラ画像 約140万枚、3D の物体ラベル 約140万個（23クラス）</td>
+</tr>
+<tr>
+<td style="text-align: left;">ライセンス</td>
+<td style="text-align: left;">CC BY-NC-SA 4.0（非商用の研究目的であれば、誰でも利用できる）</td>
+</tr>
+</tbody>
+</table>
+<p>6台のカメラで車の全周を撮影し、物体の 3D 位置や地図の情報まで付いたデータが公開されたことが、「複数カメラから BEV を作る」研究の土台になりました。共通のデータセットがあることで、世界中の研究者が、同じ条件で手法を比べられます。</p>
+<div class="admonition note">
+<p class="admonition-title">nuScenes での評価の注意点</p>
+<p>nuScenes での「計画」の評価は、録画されたデータの上で、人の運転とどれくらい近い軌跡を出せたかを比べるものです（オープンループ評価）。実際に車を走らせるわけではないので、AI の操作によって状況がどう変わるかまでは確かめられません。</p>
+<p>2023〜2024年には、この評価だけでは運転の良し悪しを十分に測れない、という指摘が相次ぎました。そのため最近の研究では、nuScenes に加えて、NAVSIM や Bench2Drive のように、シミュレーションを使って評価するベンチマークも使われています。</p>
+</div>
+<h2 id="_1">各社の取り組み</h2>
+<p>研究の世界で起きた変化は、自動車や AI の企業にも広がっています（2026年12月時点）。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">企業</th>
+<th style="text-align: left;">取り組み</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Tesla（米国）</td>
+<td style="text-align: left;">2021年に、8台のカメラ映像を Transformer で1つの鳥瞰図にまとめる方式を発表。2024年1月の FSD v12 で、市街地の運転を「1つの E2E ニューラルネットワーク」に置き換えた。2025年6月には、米国オースティンでロボタクシーのサービスを開始</td>
+</tr>
+<tr>
+<td style="text-align: left;">Wayve（英国）</td>
+<td style="text-align: left;">E2E の AI による運転を開発するスタートアップ。日産が、次世代 ProPILOT に Wayve の AI を採用し、2027年度に日本で発売する計画（試作車はカメラ11台・レーダー5台・LiDAR 1台）</td>
+</tr>
+<tr>
+<td style="text-align: left;">Waymo（米国）</td>
+<td style="text-align: left;">ロボタクシーを運行。2024年に、E2E の研究モデル EMMA を発表。実際のサービスでは、カメラ・LiDAR・レーダーを使い、純粋な E2E やモジュール型よりも利点のある方式だと説明している</td>
+</tr>
+<tr>
+<td style="text-align: left;">NVIDIA（米国）</td>
+<td style="text-align: left;">DAVE-2 を生んだ NVIDIA は、CVPR 2024 の E2E 自動運転コンテストで優勝。2026年1月には、判断の理由も出力するオープンな AI モデル群 Alpamayo を発表し、メルセデス・ベンツ CLA に E2E の運転ソフトウェアを提供</td>
+</tr>
+<tr>
+<td style="text-align: left;">Horizon Robotics（中国）</td>
+<td style="text-align: left;">VAD を共同で開発した半導体企業。E2E の市街地運転支援システム HSD を製品化</td>
+</tr>
+<tr>
+<td style="text-align: left;">中国の自動車メーカーなど</td>
+<td style="text-align: left;">Li Auto、XPeng、Huawei などが、E2E のモデルを使った運転支援を市販車に搭載</td>
+</tr>
+<tr>
+<td style="text-align: left;">チューリング（日本）</td>
+<td style="text-align: left;">カメラの情報から、認識・判断・制御までを E2E で行う自動運転 AI を開発。2025年11月に、東京の市街地を30分以上、人の介入なしで走行</td>
+</tr>
+<tr>
+<td style="text-align: left;">トヨタ・ホンダ（日本）</td>
+<td style="text-align: left;">トヨタは、自社開発の E2E の AI を使った運転支援を、2028年から一部の市販車に導入する方針。ホンダは、米国 Helm.ai と E2E による次世代の運転支援を開発し、2027年ごろの投入を目指す</td>
+</tr>
+<tr>
+<td style="text-align: left;">comma.ai（米国）</td>
+<td style="text-align: left;">オープンソースの運転支援ソフト openpilot を開発。2026年12月の openpilot 1.0 で、ハンドル・アクセル・ブレーキを1つの E2E モデルが操作するようになった</td>
+</tr>
+</tbody>
+</table>
+<p>市販車に載っている E2E は、いまのところ、運転者が監視する「運転支援」が中心です。運転者のいないロボタクシーは、限られた地域で運行されています。</p>
+<h3 id="e2e_2">東京を E2E で走る映像</h3>
+<p>日本のチューリングが公開している、東京の市街地を E2E の自動運転 AI で走る映像です。</p>
+<p><img alt="YOUTUBE" src="Mz8VM6cocgY" /></p>
+<h3 id="uniad">UniAD の解説（英語）</h3>
+<p>CVPR 2023 での、UniAD の研究チームによる発表です。</p>
+<p><img alt="YOUTUBE" src="cyrxJJ_nnaQ" /></p>
+<h2 id="_2">現在のまとめ</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">項目</th>
+<th style="text-align: left;">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">入力</td>
+<td style="text-align: left;">前を向いた1台のカメラ → 車の全周を写す複数のカメラ</td>
+</tr>
+<tr>
+<td style="text-align: left;">表現</td>
+<td style="text-align: left;">画像の特徴 → <strong>BEV 特徴量</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">モデル</td>
+<td style="text-align: left;">CNN → <strong>Transformer</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">流れ</td>
+<td style="text-align: left;"><strong>BEVFormer</strong>（BEV を作る） → <strong>UniAD</strong>（認識・予測・計画を1つに） → <strong>VAD</strong>（ベクトル表現で軽く速く）</td>
+</tr>
+<tr>
+<td style="text-align: left;">データセット</td>
+<td style="text-align: left;"><strong>nuScenes</strong> が共通の土台として使われている。最近は、シミュレーションを使う評価も併用</td>
+</tr>
+<tr>
+<td style="text-align: left;">各社</td>
+<td style="text-align: left;">Tesla、Wayve、NVIDIA、中国や日本の各社が、E2E を製品や公道での走行に取り入れて、開発を進めている</td>
+</tr>
+<tr>
+<td style="text-align: left;">次の動き</td>
+<td style="text-align: left;">言葉も扱う VLA（Vision-Language-Action）モデルや、運転シーンを生成する「世界モデル」の活用へ</td>
+</tr>
+</tbody>
+</table>
+<h2 id="jetracer">JetRacer とのつながり</h2>
+<p>JetRacer は、カメラ1台と CNN で走る「2016〜2021年型」の E2E です。最新の自動運転 AI と比べれば、仕組みはずっとシンプルです。</p>
+<p>けれども、やっていることの骨格は変わりません。</p>
+<ol>
+<li>走らせて <strong>データを集める</strong></li>
+<li>お手本を教えて <strong>学習する</strong></li>
+<li>走らせて確かめ、<strong>うまくいかない場面のデータを足す</strong></li>
+</ol>
+<p>最新の研究や各社の開発も、この繰り返しで進んでいます。JetRacer で体験する一つひとつの手順は、そのまま現在の自動運転 AI の開発につながっています。</p>
+<h2 id="_3">参考資料</h2>
+<p><strong>論文・データセット</strong></p>
+<ul>
+<li><a href="https://arxiv.org/abs/2203.17270">BEVFormer（arXiv、2022年3月）</a> ／ <a href="https://github.com/fundamentalvision/BEVFormer">GitHub</a></li>
+<li><a href="https://arxiv.org/abs/2212.10156">UniAD: Planning-oriented Autonomous Driving（arXiv、2022年12月）</a> ／ <a href="https://github.com/OpenDriveLab/UniAD">GitHub</a></li>
+<li><a href="https://arxiv.org/abs/2303.12077">VAD（arXiv、2023年3月）</a> ／ <a href="https://github.com/hustvl/VAD">GitHub</a></li>
+<li><a href="https://arxiv.org/abs/1903.11027">nuScenes: A multimodal dataset for autonomous driving（arXiv、2019年3月）</a></li>
+<li><a href="https://arxiv.org/abs/2312.03031">Is Ego Status All You Need for Open-Loop End-to-End Autonomous Driving?（arXiv、2023年12月）</a></li>
+<li><a href="https://arxiv.org/abs/2406.15349">NAVSIM（arXiv、2024年6月）</a></li>
+</ul>
+<p><strong>各社の発表</strong></p>
+<ul>
+<li><a href="https://electrek.co/2024/01/22/tesla-releases-fsd-v12-last-hope-self-driving/">Tesla FSD v12 のリリース（Electrek、2024年1月）</a></li>
+<li><a href="https://global.nissannews.com/en/releases/next-gen-propilot-technology">日産 次世代 ProPILOT（日産ニュースリリース、2025年9月）</a></li>
+<li><a href="https://waymo.com/blog/2024/10/introducing-emma/">Waymo EMMA（Waymo ブログ、2024年10月）</a> ／ <a href="https://waymo.com/blog/2025/12/demonstrably-safe-ai-for-autonomous-driving">Waymo の AI の方式（2025年12月）</a></li>
+<li><a href="https://blogs.nvidia.com/blog/auto-research-cvpr-2024/">NVIDIA CVPR 2024 での結果（NVIDIA ブログ、2024年6月）</a> ／ <a href="https://nvidianews.nvidia.com/news/alpamayo-autonomous-vehicle-development">Alpamayo（2026年1月）</a></li>
+<li><a href="https://www.horizon.auto/en/solutions/horizon-superdrive">Horizon SuperDrive（Horizon Robotics）</a></li>
+<li><a href="https://tur.ing/news/20260706/">チューリング ニュース（2026年7月）</a></li>
+<li><a href="https://pressroom.toyota.com/toyota-powers-whats-next-in-mobility-and-manufacturing/">トヨタの発表（2026年11月）</a> ／ <a href="https://global.honda/jp/news/2025/c251015a.html">ホンダ Helm.ai への追加出資（2025年10月）</a></li>
+<li><a href="https://blog.comma.ai/openpilot1.0/">openpilot 1.0（comma.ai、2026年12月）</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u30b3\u30d4\u30fc\u3057\u307e\u3057\u305f", "clipboard.copy": "\u30af\u30ea\u30c3\u30d7\u30dc\u30fc\u30c9\u3078\u30b3\u30d4\u30fc", "search.result.more.one": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3082\u30461\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.more.other": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3042\u3068#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.none": "\u4f55\u3082\u898b\u3064\u304b\u308a\u307e\u305b\u3093\u3067\u3057\u305f", "search.result.one": "1\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.other": "#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.placeholder": "\u691c\u7d22\u30ad\u30fc\u30ef\u30fc\u30c9\u3092\u5165\u529b\u3057\u3066\u304f\u3060\u3055\u3044", "search.result.term.missing": "\u691c\u7d22\u306b\u542b\u307e\u308c\u306a\u3044", "select.version": "\u30d0\u30fc\u30b8\u30e7\u30f3\u5207\u308a\u66ff\u3048"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/version-select.js"></script>
+      
+        <script src="../../javascripts/extra.js"></script>
+      
+    
+  </body>
+</html>
