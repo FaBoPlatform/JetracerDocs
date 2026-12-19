@@ -1687,6 +1687,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="推論を動かしてみる">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#neural-drive-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        切り替えられる5つのモデル
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -3755,6 +3772,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="推論を動かしてみる">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#neural-drive-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        切り替えられる5つのモデル
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -3976,7 +4010,7 @@
 <p>まっすぐ走るときの旋回半径は無限大になり、数値として扱いにくくなります。逆数（1/r）にすると、直進は 0、左右のカーブはマイナスとプラスの値で、なめらかに表せます。</p>
 </div>
 <h2 id="neural-drive">推論を動かしてみる</h2>
-<p>カメラの画像が入って、ハンドルの角度が出てくるまで。その流れを、このページの上で実際に動かして見られる推論サンプル「Neural Drive」です。表示されると、自動で走り始めます。</p>
+<p>カメラの画像が入って、ハンドルの角度が出てくるまで。その流れを、このページの上で実際に動かして見られる推論サンプル「Neural Drive」です。表示されると、自動で走り始めます。DAVE-2 のほかに、4つのモデルにも切り替えられます。</p>
 <div class="neural-drive">
   <iframe src="../demo/neural-drive/" title="Neural Drive：カメラ画像からハンドル操作までの推論サンプル" loading="lazy" allowfullscreen></iframe>
 </div>
@@ -4001,8 +4035,8 @@
 <td style="text-align: left;">ニューラルネットワークの層。左から右へ、入力から出力の順に並んでいる。強く反応しているところほど、青からオレンジ色に変わる</td>
 </tr>
 <tr>
-<td style="text-align: left;">操舵出力</td>
-<td style="text-align: left;">モデルが出した数値で回るハンドル。マイナスが左、プラスが右</td>
+<td style="text-align: left;">ハンドル</td>
+<td style="text-align: left;">モデルの出力に合わせて回る。角度のマイナスが左、プラスが右</td>
 </tr>
 </tbody>
 </table>
@@ -4017,8 +4051,8 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;">上の「ALVINN」「DAVE」「DAVE-2」を押す</td>
-<td style="text-align: left;">モデルを切り替える。ALVINN と DAVE は、DAVE-2 より前の研究（このページの後半で紹介）</td>
+<td style="text-align: left;">上に並んだモデルの名前を押す</td>
+<td style="text-align: left;">モデルを切り替える。5つのモデルのちがいは、下の「<a href="#neural-drive-models">切り替えられる5つのモデル</a>」で説明</td>
 </tr>
 <tr>
 <td style="text-align: left;">下の「左」「直進」「右」を押す</td>
@@ -4034,7 +4068,7 @@
 </tr>
 <tr>
 <td style="text-align: left;">「モデル解説」（本のマーク）を押す</td>
-<td style="text-align: left;">3つのモデルと、光り方の見方の説明が表示される</td>
+<td style="text-align: left;">5つのモデルと、光り方の見方の説明が表示される</td>
 </tr>
 <tr>
 <td style="text-align: left;">右上の四角いマークを押す</td>
@@ -4042,10 +4076,53 @@
 </tr>
 </tbody>
 </table>
+<h3 id="neural-drive-models">切り替えられる5つのモデル</h3>
+<p>入力はどれもカメラの画像ですが、出力するものが、モデルによって違います。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">モデル</th>
+<th style="text-align: left;">出力するもの</th>
+<th style="text-align: left;">画面での見え方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">ALVINN</td>
+<td style="text-align: left;">左から右まで、30通りの方向それぞれの確からしさ</td>
+<td style="text-align: left;">30個の出力をまとめた角度で、ハンドルが回る</td>
+</tr>
+<tr>
+<td style="text-align: left;">DAVE</td>
+<td style="text-align: left;">「左」と「右」の、2つの数値</td>
+<td style="text-align: left;">カメラ入力が、左右2台ぶんになる。右から左を引いた値で、ハンドルが回る</td>
+</tr>
+<tr>
+<td style="text-align: left;">DAVE-2</td>
+<td style="text-align: left;">ハンドルを切る量を表す、1つの数値</td>
+<td style="text-align: left;">その数値で、ハンドルが回る</td>
+</tr>
+<tr>
+<td style="text-align: left;">DonkeyCar</td>
+<td style="text-align: left;">ハンドルを切る量と、アクセルの開き具合の、2つの数値</td>
+<td style="text-align: left;">ハンドルの下に、アクセルのメーターが出る</td>
+</tr>
+<tr>
+<td style="text-align: left;">JetRacer</td>
+<td style="text-align: left;">画像の中で進みたい点（目標点）の、横と縦の位置</td>
+<td style="text-align: left;">カメラ入力の上に、目標点が丸印で出る。その位置から計算した角度で、ハンドルが回る</td>
+</tr>
+</tbody>
+</table>
+<p>ALVINN と DAVE は、DAVE-2 より前の研究です（このページの後半で紹介します）。DonkeyCar と JetRacer は、この E2E を RCカーで動かすプロジェクトで、<a href="../03.e2e_donkeycar/">E2E AI RCカーの始まり</a> と <a href="../05.e2e_jetracer/">E2E JetRacer</a> で紹介しています。</p>
+<ul>
+<li><strong>DonkeyCar</strong> にして、下の「直進」と「左」「右」を切り替えてみてください。カーブでは、アクセルのメーターが下がります。急なカーブほどアクセルをゆるめる運転を、お手本にして学習させているためです。</li>
+<li><strong>JetRacer</strong> にすると、カメラ入力の上に丸印が出ます。モデルが予測した「進みたい点」で、カーブでは、曲がる方向へ動きます。ハンドルの下の「目標点」を押すと、その位置からハンドルの角度を求める様子が表示されます。光る点の上にかかる2本の弧は、手前の層の出力を、先の層に足し合わせる経路（残差接続）です。</li>
+</ul>
 <div class="admonition note">
 <p class="admonition-title">このサンプルのモデルについて</p>
-<p>3つのモデルは、このサンプルが描いた合成の道路で学習させた、教材用の小さなモデルです。それぞれの研究の構造や入力のしかたを参考にしていますが、当時の学習済みの重みや走行データは使っていません。層の大きさも、もとの研究より小さくしています。</p>
-<p>また、カメラは決まったコースを進むだけで、モデルの出力は画面のハンドルを回すことにしか使っていません。実際の車の制御や、走りの評価には使えません。</p>
+<p>5つのモデルは、このサンプルが描いた合成の道路で学習させた、教材用の小さなモデルです。それぞれの研究や、公開されている実装の、構造や入力のしかたを参考にしていますが、公開されている学習済みの重みや、実際の走行データは使っていません。層の大きさも、もとのものより小さくしています。たとえば JetRacer は、実際に使われる ResNet ではなく、同じしくみ（残差接続）を持つ小さなネットワークです。</p>
+<p>また、カメラは決まったコースを、決まった速さで進むだけです。モデルの出力は、画面のハンドル、アクセルのメーター、目標点の丸印に表示されるだけで、映像の進み方には影響しません。実際の車の制御や、走りの評価には使えません。</p>
 <p>立体の図の表示には、WebGL 2 に対応したブラウザが必要です。</p>
 </div>
 <h2 id="_2">何を学習させたか</h2>
@@ -4220,6 +4297,7 @@
 </tr>
 </tbody>
 </table>
+<p>この出力のちがいは、上の「<a href="#neural-drive">推論を動かしてみる</a>」のサンプルで、DAVE-2 と JetRacer を切り替えると、見くらべられます。</p>
 <p>次のページでは、この E2E が RCカーの世界へ広がっていく様子を見ていきます。</p>
 <h2 id="_6">参考資料</h2>
 <ul>
