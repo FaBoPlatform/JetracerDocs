@@ -45,3 +45,8 @@ body {
 .md-typeset h2::before {
     content: "\f108" !important;
 }
+
+/* 長いページタイトルが、スマホの幅でヘッダーから横にはみ出して、ページが横に動くのを防ぐ */
+.md-header__title {
+    overflow-x: clip;
+}
