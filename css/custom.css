@@ -50,3 +50,32 @@ body {
 .md-header__title {
     overflow-x: clip;
 }
+
+/* 推論サンプル（Neural Drive）の埋め込み。
+   サンプルは、幅が 800px 以下のときに縦長のレイアウトになる。
+   そのときに必要な高さは「幅 × 0.84 + 約510〜530px」。中にスクロールが出ないよう、少し余裕を足している。
+   高さは padding-top で作る（% は親の幅が基準なので、幅に合わせて高さが決まる）。 */
+.md-typeset .neural-drive {
+    position: relative;
+    max-width: 800px;
+    margin: 1em 0;
+    padding-top: calc(84% + 534px);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #080e17;
+    /* 画面の外にあるあいだは描画を止める。Chrome では、これで中のサンプルの動きも止まる */
+    content-visibility: auto;
+}
+.md-typeset .neural-drive iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+@media print {
+    .md-typeset .neural-drive {
+        display: none;
+    }
+}
