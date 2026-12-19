@@ -60,14 +60,18 @@ nav:
   - 3.設定:
     - Wi-Fi設定（現行製品・JR2025）: '03.設定/02.intro(JR2025).md'
     - Wi-Fi設定（旧製品・JR1）: '03.設定/01.intro(JR1).md'
-  - 4.Quick Start:
-    - 基本編: "quick/01.intro.md"
+  - 4.E2E自動運転の歴史:
     - E2E 自動運転の始まり: "quick/02.e2e_dave2.md"
     - E2E AI RCカーの始まり: "quick/03.e2e_donkeycar.md"
     - GTC2019 JetBot公開: "quick/04.jetbot_gtc2019.md"
     - E2E JetRacer: "quick/05.e2e_jetracer.md"
     - E2E 自動運転の進化: "quick/06.e2e_evolution.md"
-  - 5.学習と走行:
+    - E2E 自動運転のデータセット形式: "quick/07.e2e_dataset.md"
+    - DARPAグランド・チャレンジ: "quick/08.darpa_grand_challenge.md"
+    - Waymo と Tesla 等 BEV 陣営の違い: "quick/09.waymo_vs_bev.md"
+  - 5.Quick Start:
+    - 基本編: "quick/01.intro.md"
+  - 6.学習と走行:
     - 使用するNotebook: "04.学習/01.notebooks.md"
     - PWMの設定: "04.学習/02.pwm.md"
     - 走行録画: "04.学習/09.recordCamera.md"
@@ -80,10 +84,10 @@ nav:
     - 検証動画作成: "04.学習/11.makeMovie.md"
     - アノテーション: "04.学習/07.remark.md"
     - 環境情報判断: "04.学習/12.EnvironmentalJudgment.md"
-  - 6.Orin Nano:
+  - 7.Orin Nano:
     - SDカードの焼込: "orin/01.sd.md"
     - JetRacerの構築: "orin/02.install.md"
-  - 7.その他:
+  - 8.その他:
     - SDカードの焼込: "sd_fabo/01.image.md"
     - SDカードの新規作成:
       - SDカードの焼込: "sd_new/01.jetpack46.md"
@@ -107,7 +111,7 @@ nav:
       - Tips: "tips/01.tips.md"
       - 接続トラブル: "tips/02.wificonectionhadling.md"
       - CPU FAN制御方法: "tips/03.fancontrol.md"
-  - 8.単体パーツ情報:
+  - 9.単体パーツ情報:
     - ControllerBoard:
       - 612 Jetracer Rev3.0.8 : "parts/jr612030008.md"
       - 612 Jetracer Rev3.0.0,1,2 : "parts/01.jr612030002.md"

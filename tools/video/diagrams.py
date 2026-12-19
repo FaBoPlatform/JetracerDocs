@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Quick Start「E2E の歴史」5ページ用の説明図を生成する。
+"""「E2E自動運転の歴史」のページ用の説明図を生成する。
 
 使い方（リポジトリ直下で）:
     .venv/bin/python tools/video/diagrams.py
@@ -18,6 +18,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 
 FONT_B = "/System/Library/Fonts/ヒラギノ角ゴシック W6.ttc"
 FONT_R = "/System/Library/Fonts/ヒラギノ角ゴシック W4.ttc"
+FONT_M = "/System/Library/Fonts/Menlo.ttc"   # ファイル名・フォルダ構成の表示用（等幅）
 
 W = 1600
 GREEN, LGREEN = (46, 125, 50), (232, 245, 233)
@@ -34,6 +35,17 @@ def font(size, bold=True):
 def canvas(h):
     im = Image.new("RGB", (W, h), "white")
     return im, ImageDraw.Draw(im)
+
+
+def mono(size, bold=False):
+    return ImageFont.truetype(FONT_M, size, index=1 if bold else 0)
+
+
+def code(d, x, y, text, size=26, fill=DARK, bold=False):
+    """等幅フォントで1行書き、書き終わりの x を返す。"""
+    f = mono(size, bold)
+    d.text((x, y), text, font=f, fill=fill, anchor="lm")
+    return x + d.textlength(text, font=f)
 
 
 def fit(d, text, size, width, bold=True, min_size=16):
@@ -346,6 +358,584 @@ def car_family():
     save(im, "car_family.png")
 
 
+# ================================================================ データセット形式のページ用
+# ---------------------------------------------------------------- 10. データセットの中身
+def dataset_contents():
+    im, d = canvas(560)
+    label(d, 60, 52, "E2E 自動運転のデータセットに入っているもの", 38)
+    cols = [(60, 520, LBLUE, BLUE, "センサーの記録", "AI への入力",
+             ["カメラの画像", "LiDAR の点群", "レーダー"]),
+            (570, 1030, LORANGE, ORANGE, "お手本になる運転", "AI に出してほしい答え",
+             ["ハンドル・アクセルの操作", "車が実際に走った軌跡"]),
+            (1080, 1540, LGRAY, GRAY, "そろえるための情報", "記録どうしを結びつける",
+             ["時刻（同期）", "センサーの位置と向き", "（キャリブレーション）"])]
+    for x0, x1, fl, ol, title, sub, items in cols:
+        cx = (x0 + x1) / 2
+        d.rounded_rectangle((x0, 100, x1, 420), 22, fill=fl, outline=ol, width=4)
+        label(d, cx, 152, title, 38, ol if ol != GRAY else DARK, anchor="mm")
+        label(d, cx, 200, sub, 24, GRAY, False, "mm")
+        d.line((x0 + 40, 232, x1 - 40, 232), fill=ol, width=3)
+        y0 = 290 if len(items) == 3 else 312
+        for k, t in enumerate(items):
+            label(d, cx, y0 + k * 50, t, 30, DARK, False, "mm", x1 - x0 - 40)
+    for x in (545, 1055):
+        label(d, x, 262, "＋", 44, GRAY, anchor="mm")
+    d.rounded_rectangle((60, 450, 1540, 530), 18, fill=LGREEN)
+    label(d, W / 2, 490, "「このとき、こう見えて、こう運転した」を、大量に集めたものがデータセット", 32, GREEN,
+          anchor="mm", width=1420)
+    save(im, "dataset_contents.png")
+
+
+# ---------------------------------------------------------------- 11. JetRacer と Donkey Car の保存形式
+def dataset_small():
+    im, d = canvas(660)
+    # --- 左: JetRacer
+    x0, x1 = 50, 780
+    d.rounded_rectangle((x0, 40, x1, 620), 22, fill="white", outline=GREEN, width=4)
+    d.rounded_rectangle((x0, 40, x1, 112), 22, fill=GREEN)
+    d.rectangle((x0, 90, x1, 112), fill=GREEN)
+    label(d, x0 + 30, 76, "JetRacer", 36, "white")
+    label(d, x1 - 30, 78, "画像1枚 ＋ クリックした位置", 26, "white", False, "rm")
+    tree = [("recRC/", "データセットの名前"), ("└─ xy/", "ハンドル用のフォルダ"),
+            ("   ├─ 104_112_00146.jpg", ""), ("   ├─ 107_112_00058.jpg", ""), ("   └─ …", "")]
+    for k, (t, note) in enumerate(tree):
+        y = 160 + k * 44
+        code(d, x0 + 40, y, t, 26)
+        if note:
+            label(d, x0 + 330, y, "← " + note, 24, GRAY, False)
+    # ファイル名の読み方
+    d.rounded_rectangle((x0 + 30, 392, x1 - 30, 540), 16, fill=LGREEN)
+    parts = [("104", "X座標"), ("_", ""), ("112", "Y座標"), ("_", ""), ("00146", "連番"), (".jpg", "")]
+    f = mono(44, True)
+    total = sum(d.textlength(t, font=f) for t, _ in parts)
+    x = (x0 + x1) / 2 - total / 2
+    for t, cap in parts:
+        w = d.textlength(t, font=f)
+        d.text((x, 440), t, font=f, fill=DARK if cap else GRAY, anchor="lm")
+        if cap:
+            d.line((x + 2, 472, x + w - 2, 472), fill=GREEN, width=5)
+            label(d, x + w / 2, 504, cap, 26, GREEN, anchor="mm")
+        x += w
+    label(d, (x0 + x1) / 2, 580, "ファイル名そのものが、お手本（進みたい向き）になる", 28, DARK, anchor="mm", width=x1 - x0 - 50)
+
+    # --- 右: Donkey Car
+    x0, x1 = 820, 1550
+    d.rounded_rectangle((x0, 40, x1, 620), 22, fill="white", outline=GRAY, width=4)
+    d.rounded_rectangle((x0, 40, x1, 112), 22, fill=GRAY)
+    d.rectangle((x0, 90, x1, 112), fill=GRAY)
+    label(d, x0 + 30, 76, "Donkey Car", 36, "white")
+    label(d, x1 - 30, 78, "画像 ＋ 1行ごとの記録", 26, "white", False, "rm")
+    tree = [("data/", "Tub（データの入れ物）"), ("├─ images/", "カメラ画像"),
+            ("│  └─ 0_cam_image_array_.jpg …", ""),
+            ("├─ catalog_0.catalog", "1行に1レコード"), ("└─ manifest.json", "全体の目次")]
+    for k, (t, note) in enumerate(tree):
+        y = 160 + k * 44
+        xe = code(d, x0 + 40, y, t, 26)
+        if note:
+            label(d, max(xe + 24, x0 + 370), y, "← " + note, 24, GRAY, False)
+    d.rounded_rectangle((x0 + 30, 392, x1 - 30, 540), 16, fill=LGRAY)
+    rec = ['{"cam/image_array": "0_cam_image_array_.jpg",',
+           ' "user/angle": 0.12, "user/throttle": 0.35,',
+           ' "user/mode": "user", "_index": 0, …}']
+    for k, t in enumerate(rec):
+        code(d, x0 + 50, 426 + k * 40, t, 23)
+    label(d, (x0 + x1) / 2, 580, "画像の名前と、そのときのハンドル・アクセルを記録", 28, DARK, anchor="mm", width=x1 - x0 - 50)
+    save(im, "dataset_small.png")
+
+
+# ---------------------------------------------------------------- 12. nuScenes のセンサー配置
+def dataset_nuscenes_sensors():
+    im, d = canvas(730)
+    label(d, 60, 50, "nuScenes のセンサー配置", 38)
+    label(d, 60, 100, "車を真上から見た図（右が前）", 26, GRAY, False)
+
+    cx, cy = 500, 430
+    # カメラの視野（半透明の扇形）
+    overlay = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    od = ImageDraw.Draw(overlay)
+    cams = [("前", (cx + 150, cy), 0, 32), ("左前", (cx + 110, cy - 80), -55, 32), ("右前", (cx + 110, cy + 80), 55, 32),
+            ("左後ろ", (cx - 60, cy - 85), -112, 32), ("右後ろ", (cx - 60, cy + 85), 112, 32),
+            ("後ろ", (cx - 185, cy), 180, 52)]
+    R = 168
+    for _, (ox, oy), th, half in cams:
+        od.pieslice((ox - R, oy - R, ox + R, oy + R), th - half, th + half, fill=(46, 125, 50, 62))
+    im = Image.alpha_composite(im.convert("RGBA"), overlay).convert("RGB")
+    d = ImageDraw.Draw(im)
+    for _, (ox, oy), th, half in cams:
+        for a in (th - half, th + half):
+            d.line((ox, oy, ox + R * math.cos(math.radians(a)), oy + R * math.sin(math.radians(a))), fill=GREEN, width=2)
+
+    # LiDAR のスキャン（同心円）
+    for r in (130, 232):
+        d.ellipse((cx - r, cy - r, cx + r, cy + r), outline=(255, 183, 120), width=3)
+
+    # 車体
+    d.rounded_rectangle((cx - 210, cy - 96, cx + 210, cy + 96), 58, fill=(250, 250, 250), outline=DARK, width=5)
+    d.rounded_rectangle((cx - 110, cy - 74, cx + 96, cy + 74), 30, fill=LGRAY, outline=GRAY, width=3)
+    d.polygon([(cx + 96, cy - 62), (cx + 140, cy - 50), (cx + 140, cy + 50), (cx + 96, cy + 62)], fill=(214, 222, 218))
+    d.polygon([(cx - 110, cy - 60), (cx - 150, cy - 50), (cx - 150, cy + 50), (cx - 110, cy + 60)], fill=(214, 222, 218))
+
+    # カメラ（緑の点）とラベル
+    for name, (ox, oy), th, _ in cams:
+        d.ellipse((ox - 13, oy - 13, ox + 13, oy + 13), fill=GREEN, outline="white", width=3)
+        lx = ox + (R + 50) * math.cos(math.radians(th))
+        ly = oy + (R + 28) * math.sin(math.radians(th))
+        label(d, lx, ly, name, 26, GREEN, anchor="mm")
+    # レーダー（青の点）
+    for rx, ry in [(cx + 210, cy), (cx + 186, cy - 84), (cx + 186, cy + 84), (cx - 190, cy - 84), (cx - 190, cy + 84)]:
+        d.ellipse((rx - 14, ry - 14, rx + 14, ry + 14), fill=BLUE, outline="white", width=3)
+    # LiDAR（オレンジ）
+    d.ellipse((cx - 30, cy - 30, cx + 30, cy + 30), fill=ORANGE, outline="white", width=4)
+
+    # 凡例
+    x0, x1 = 1010, 1550
+    rows = [(GREEN, "カメラ 6台", "車の全周を写す・1秒に12枚"),
+            (ORANGE, "LiDAR 1台", "屋根の上で回転・1秒に20回スキャン"),
+            (BLUE, "レーダー 5台", "距離と速度を測る・1秒に13回"),
+            (GRAY, "GPS・IMU", "自車の位置と向きを測る")]
+    d.rounded_rectangle((x0, 160, x1, 690), 22, fill="white", outline=LINE, width=4)
+    for k, (col, t, s2) in enumerate(rows):
+        y = 230 + k * 128
+        d.ellipse((x0 + 34, y - 22, x0 + 78, y + 22), fill=col)
+        label(d, x0 + 104, y - 16, t, 34, DARK)
+        label(d, x0 + 104, y + 30, s2, 24, GRAY, False, width=x1 - x0 - 130)
+    save(im, "dataset_nuscenes_sensors.png")
+
+
+# ---------------------------------------------------------------- 13. nuScenes の表のつながり
+def dataset_nuscenes_tables():
+    im, d = canvas(600)
+    label(d, 60, 50, "nuScenes は「表」を ID でつないで記録する", 38)
+
+    def table(x0, y0, x1, y1, name, desc, fl=LBLUE, ol=BLUE):
+        d.rounded_rectangle((x0, y0, x1, y1), 18, fill=fl, outline=ol, width=4)
+        f = mono(30, True)
+        size = 30
+        while d.textlength(name, font=f) > (x1 - x0) - 36:
+            size -= 1
+            f = mono(size, True)
+        d.text(((x0 + x1) / 2, (y0 + y1) / 2 - 22), name, font=f, fill=DARK, anchor="mm")
+        label(d, (x0 + x1) / 2, (y0 + y1) / 2 + 26, desc, 25, DARK, False, "mm", x1 - x0 - 30)
+
+    table(60, 110, 440, 250, "scene", "20秒のシーン（全部で1,000）")
+    table(610, 110, 990, 250, "sample", "0.5秒ごとのキーフレーム")
+    table(1160, 110, 1540, 250, "sample_data", "センサーのファイル（画像・点群）")
+    table(610, 320, 990, 460, "sample_annotation", "物体を囲む 3D の箱", LORANGE, ORANGE)
+    table(1160, 320, 1540, 460, "ego_pose", "その瞬間の自車の位置と向き", LGREEN, GREEN)
+    arrow(d, 448, 180, 602, 180)
+    arrow(d, 998, 180, 1152, 180)
+    arrow(d, 800, 258, 800, 312)
+    arrow(d, 1350, 258, 1350, 312)
+    label(d, 525, 150, "1 対 多", 22, GRAY, False, "mm")
+    label(d, 1075, 150, "1 対 多", 22, GRAY, False, "mm")
+
+    d.rounded_rectangle((60, 320, 440, 460), 18, fill=LGRAY)
+    label(d, 250, 366, "表どうしを token（ID）で", 26, DARK, anchor="mm", width=350)
+    label(d, 250, 410, "たどっていく", 26, DARK, anchor="mm")
+
+    d.rounded_rectangle((60, 500, 1540, 576), 18, fill=LGREEN)
+    label(d, W / 2, 538, "表は JSON ファイル、画像や点群の本体は samples/ と sweeps/ フォルダに保存", 30, GREEN,
+          anchor="mm", width=1420)
+    save(im, "dataset_nuscenes_tables.png")
+
+
+# ---------------------------------------------------------------- 14. NVIDIA Physical AI AV Dataset の構成
+def dataset_nvidia_layout():
+    im, d = canvas(660)
+    label(d, 60, 50, "NVIDIA Physical AI AV Dataset の保存のしかた", 38)
+    x0, x1 = 50, 930
+    d.rounded_rectangle((x0, 100, x1, 630), 22, fill=LGRAY)
+    tree = [("camera/", "カメラ7台"),
+            ("└─ camera_front_wide_120fov/", ""),
+            ("   ├─ camera_front_wide_120fov.chunk_0000.zip", ""),
+            ("   └─ …", ""),
+            ("lidar/", "LiDAR 1台"),
+            ("└─ lidar_top_360fov/", ""),
+            ("   └─ lidar_top_360fov.chunk_0000.zip …", ""),
+            ("radar/", "レーダー（最大10台）"),
+            ("calibration/", "センサーの位置と向き"),
+            ("labels/", "自車の動き（egomotion）など"),
+            ("metadata/", "収集した国・時間帯など")]
+    for k, (t, note) in enumerate(tree):
+        y = 144 + k * 44
+        top = not t.startswith((" ", "└", "├"))
+        xe = code(d, x0 + 36, y, t, 25, DARK, top)
+        if note:
+            label(d, max(xe + 26, x0 + 300), y, "← " + note, 24, GRAY, False)
+
+    cards = [("カメラ", "MP4 動画（1080p・毎秒30コマ）", LBLUE, BLUE),
+             ("LiDAR・レーダー", "点群を Parquet ファイルに保存", LORANGE, ORANGE),
+             ("チャンク（zip）", "最大100クリップずつにまとめる", LGREEN, GREEN),
+             ("クリップの UUID", "同じ20秒をセンサー間で対応づける", LGREEN, GREEN)]
+    cx0, cx1 = 970, 1550
+    for k, (t, s2, fl, ol) in enumerate(cards):
+        y0 = 100 + k * 135
+        d.rounded_rectangle((cx0, y0, cx1, y0 + 115), 18, fill=fl, outline=ol, width=4)
+        label(d, (cx0 + cx1) / 2, y0 + 38, t, 32, DARK, anchor="mm")
+        label(d, (cx0 + cx1) / 2, y0 + 82, s2, 25, DARK, False, "mm", cx1 - cx0 - 36)
+    save(im, "dataset_nvidia_layout.png")
+
+
+# ---------------------------------------------------------------- 15. 1クリップの容量の内訳（横棒グラフ）
+def dataset_clip_size():
+    """FaBo が 1クリップ（20秒）を展開して測った容量。単位は MB。
+    大きい順の横棒・1色・値は棒の先に直接書く（凡例なし）。"""
+    rows = [("LiDAR（1台）", 180.0, "180 MB"),
+            ("カメラ（7台の合計）", 135.0, "約 135 MB"),
+            ("レーダー（9台の合計）", 6.1, "約 6 MB"),
+            ("自車の動き（egomotion）", 0.4, "0.4 MB"),
+            ("キャリブレーション", 0.06, "0.06 MB")]
+    im, d = canvas(560)
+    label(d, 60, 52, "1クリップ（20秒）の容量の内訳", 38)
+    label(d, 60, 104, "合計 約 322 MB（カメラ7台・LiDAR 1台・レーダー9台がそろったクリップの例）", 26, GRAY, False)
+    bx, scale, th = 470, 5.0, 44          # 棒の起点 x、1MB あたりの px、棒の太さ
+    y0, pitch = 190, 72
+    for k, (name, mb, txt) in enumerate(rows):
+        y = y0 + k * pitch
+        label(d, bx - 24, y, name, 28, DARK, False, "rm")
+        w = max(mb * scale, 3)
+        if w >= 20:
+            d.rounded_rectangle((bx, y - th / 2, bx + w, y + th / 2), 8, fill=GREEN)
+            d.rectangle((bx, y - th / 2, bx + 10, y + th / 2), fill=GREEN)   # 起点側は角を丸めない
+        else:
+            d.rectangle((bx, y - th / 2, bx + w, y + th / 2), fill=GREEN)
+        label(d, bx + w + 16, y, txt, 28, DARK, True, "lm")
+    d.line((bx, y0 - 44, bx, y0 + (len(rows) - 1) * pitch + 44), fill=LINE, width=2)
+    save(im, "dataset_clip_size.png")
+
+
+# ---------------------------------------------------------------- 16. 4つのデータセットの比較
+def dataset_ladder():
+    im, d = canvas(740)
+    cards = [("JetRacer", "RCカー",
+              [("センサー", ["カメラ 1台"]), ("量", ["画像 100枚〜"]), ("保存形式", ["ファイル名に座標"])], LGREEN, GREEN),
+             ("Donkey Car", "RCカー",
+              [("センサー", ["カメラ 1台"]), ("量", ["画像 5,000〜20,000枚"]), ("保存形式", ["画像 ＋ JSON"])], LGRAY, GRAY),
+             ("nuScenes", "実車・2019年公開",
+              [("センサー", ["カメラ 6台・LiDAR 1台", "レーダー 5台"]), ("量", ["1,000シーン", "（約5.6時間）"]),
+               ("保存形式", ["画像・点群", "＋ JSON の表"])], LBLUE, BLUE),
+             ("NVIDIA Physical AI AV", "実車・2025年公開",
+              [("センサー", ["カメラ 7台・LiDAR 1台", "レーダー 最大10台"]), ("量", ["約30万クリップ", "（約1,700時間）"]),
+               ("保存形式", ["MP4 動画", "＋ Parquet"])], LBLUE, BLUE)]
+    xs = [(40, 396), (428, 784), (816, 1172), (1204, 1560)]
+    for (x0, x1), (name, sub, items, fl, ol) in zip(xs, cards):
+        cx = (x0 + x1) / 2
+        d.rounded_rectangle((x0, 40, x1, 610), 22, fill=fl, outline=ol, width=4)
+        label(d, cx, 96, name, 38, ol if ol != GRAY else DARK, anchor="mm", width=x1 - x0 - 28)
+        label(d, cx, 146, sub, 24, GRAY, False, "mm")
+        d.line((x0 + 30, 180, x1 - 30, 180), fill=ol, width=3)
+        for k, (cap, vals) in enumerate(items):
+            y = 222 + k * 130
+            label(d, cx, y, cap, 22, GRAY, False, "mm")
+            y1 = y + (42 if len(vals) == 2 else 60)
+            for n, v in enumerate(vals):
+                label(d, cx, y1 + n * 38, v, 28, DARK, True, "mm", x1 - x0 - 24)
+    for (_, a), (b, _) in zip(xs[:-1], xs[1:]):
+        arrow(d, a + 3, 325, b - 3, 325, GRAY, 8, 13)
+    d.rounded_rectangle((40, 640, 1560, 712), 18, fill=LGREEN)
+    label(d, W / 2, 676, "センサーの数もデータの量も増えるが、「センサーの記録 ＋ お手本」という骨格は同じ", 30, GREEN,
+          anchor="mm", width=1460)
+    save(im, "dataset_ladder.png")
+
+
+# ---------------------------------------------------------------- 17. DARPA の3つのレース
+def darpa_races():
+    im, d = canvas(720)
+    cards = [("2004年", "グランド・チャレンジ",
+              [("コース", ["砂漠　約228km"]), ("1位の賞金", ["100万ドル"]), ("結果", ["完走 0台", "最長でも 約12km"])], LGRAY, GRAY),
+             ("2005年", "グランド・チャレンジ",
+              [("コース", ["砂漠　約212km"]), ("1位の賞金", ["200万ドル"]), ("結果", ["完走 5台", "優勝：Stanley"])], LGREEN, GREEN),
+             ("2007年", "アーバン・チャレンジ",
+              [("コース", ["市街地　約97km"]), ("1位の賞金", ["200万ドル"]), ("結果", ["完走 6台", "優勝：Boss"])], LBLUE, BLUE)]
+    xs = [(40, 520), (560, 1040), (1080, 1560)]
+    for (x0, x1), (year, name, items, fl, ol) in zip(xs, cards):
+        cx = (x0 + x1) / 2
+        d.rounded_rectangle((x0, 40, x1, 590), 22, fill=fl, outline=ol, width=4)
+        label(d, cx, 98, year, 46, ol if ol != GRAY else DARK, anchor="mm")
+        label(d, cx, 154, name, 30, DARK, anchor="mm")
+        d.line((x0 + 36, 194, x1 - 36, 194), fill=ol, width=3)
+        for k, (cap, vals) in enumerate(items):
+            y = 236 + k * 118
+            label(d, cx, y, cap, 22, GRAY, False, "mm")
+            y1 = y + (44 if len(vals) == 2 else 56)
+            for n, v in enumerate(vals):
+                label(d, cx, y1 + n * 42, v, 32, DARK, True, "mm", x1 - x0 - 40)
+    for (_, a), (b, _) in zip(xs[:-1], xs[1:]):
+        arrow(d, a + 4, 315, b - 4, 315, GRAY, 8, 13)
+    d.rounded_rectangle((40, 620, 1560, 692), 18, fill=LGREEN)
+    label(d, W / 2, 656, "4年たらずで、「だれも完走できない」から「街なかを交通ルールを守って走る」へ", 30, GREEN,
+          anchor="mm", width=1460)
+    save(im, "darpa_races.png")
+
+
+# ---------------------------------------------------------------- 18. どこまで走れたか（2004年と2005年）
+def darpa_progress():
+    im, d = canvas(470)
+    label(d, 60, 52, "砂漠のコースを、どこまで走れたか", 40)
+    label(d, 60, 104, "いちばん遠くまで走った車の距離（同じ縮尺）", 26, GRAY, False)
+    x0, px, bh = 300, 1000 / 228.0, 46
+    rows = [("2004年", 228, 12, "約12km で止まる（コースの約5%）", "完走 0台"),
+            ("2005年", 212, 212, "", "5台が完走")]
+    for k, (year, course, dist, tip, note) in enumerate(rows):
+        cy = 222 + k * 150
+        gx = x0 + course * px
+        label(d, 60, cy - 14, year, 36)
+        label(d, 60, cy + 28, "コース 約%dkm" % course, 24, GRAY, False)
+        # 道（コース全体）とゴール
+        road = cy + bh / 2 + 5
+        d.line((x0, road, gx, road), fill=LINE, width=6)
+        d.line((gx, road + 3, gx, cy - bh / 2 - 34), fill=GRAY, width=5)
+        d.polygon([(gx, cy - bh / 2 - 34), (gx + 34, cy - bh / 2 - 22), (gx, cy - bh / 2 - 10)], fill=GRAY)
+        label(d, gx - 12, cy - bh / 2 - 22, "ゴール", 24, GRAY, False, "rm")
+        # 走った距離
+        x1 = x0 + dist * px
+        d.rounded_rectangle((x0, cy - bh / 2, x1, cy + bh / 2), 6, fill=GREEN)
+        d.rectangle((x0, cy - bh / 2, x0 + 6, cy + bh / 2), fill=GREEN)
+        if tip:
+            label(d, x1 + 16, cy, tip, 30)
+            label(d, gx + 46, cy, note, 30, GRAY)
+        else:
+            label(d, gx + 46, cy, note, 30)
+    save(im, "darpa_progress.png")
+
+
+# ---------------------------------------------------------------- 19. グランド・チャレンジの車のしくみ
+def darpa_pipeline():
+    im, d = canvas(560)
+    label(d, 60, 50, "グランド・チャレンジの車のしくみ（モジュール型）", 38)
+    sens = ["LiDAR（レーザー）", "カメラ", "レーダー", "GPS・慣性センサー"]
+    ys = [(104, 174), (190, 260), (276, 346), (362, 432)]
+    for (y0, y1), t in zip(ys, sens):
+        box(d, 60, y0, 380, y1, [(t, 28, True, DARK)], LBLUE, BLUE)
+        arrow(d, 386, (y0 + y1) / 2, 452, 268 + ((y0 + y1) / 2 - 268) * 0.3)
+    mods = [("認識", ["地形や障害物を", "見つける"]), ("計画", ["走る経路と速度を", "決める"]), ("制御", ["ハンドル・アクセル・", "ブレーキを動かす"])]
+    xs = [(460, 780), (840, 1160), (1220, 1540)]
+    for (x0, x1), (h, sub) in zip(xs, mods):
+        box(d, x0, 168, x1, 368, [(h, 40, True, DARK)] + [(t, 25, False, GRAY) for t in sub], LGRAY, GRAY)
+    for (_, a), (b, _) in zip(xs[:-1], xs[1:]):
+        arrow(d, a + 6, 268, b - 6, 268)
+    d.rounded_rectangle((60, 462, 1540, 534), 18, fill=LORANGE)
+    label(d, W / 2, 498, "処理を分けて、それぞれを人が設計する。機械学習は、その一部で使われた", 30, ORANGE,
+          anchor="mm", width=1420)
+    save(im, "darpa_pipeline.png")
+
+
+# ---------------------------------------------------------------- 19b. Stanley の「走りながら学ぶ」カメラ
+def stanley_learning():
+    im, d = canvas(600)
+    label(d, 60, 50, "Stanley は、走りながら「道の色」を学んだ", 40)
+    label(d, 60, 100, "近くはレーザーで確かめ、その結果をお手本にして、カメラで遠くの道を見分ける", 26, GRAY, False)
+    # 道（左が車、右が遠く）
+    x0, x1, x2, x3 = 300, 620, 1540, 1540
+    cy = 300
+    d.rounded_rectangle((x0, cy - 70, x3, cy + 70), 12, fill=LGRAY)
+    # 近く：レーザーで分かる範囲
+    d.rounded_rectangle((x0, cy - 70, x1, cy + 70), 12, fill=LORANGE, outline=ORANGE, width=4)
+    # 遠く：カメラで見分ける範囲
+    d.rounded_rectangle((x1 + 14, cy - 70, x2, cy + 70), 12, fill=LGREEN, outline=GREEN, width=4)
+    # 車
+    d.rounded_rectangle((70, cy - 52, 270, cy + 52), 22, fill=DARK)
+    label(d, 170, cy, "Stanley", 30, "white", anchor="mm")
+    label(d, (x0 + x1) / 2, cy - 18, "近く", 30, ORANGE, anchor="mm")
+    label(d, (x0 + x1) / 2, cy + 22, "約22m まで", 26, DARK, False, "mm")
+    label(d, (x1 + x2) / 2, cy - 18, "遠く", 30, GREEN, anchor="mm")
+    label(d, (x1 + x2) / 2, cy + 22, "約70m 先まで", 26, DARK, False, "mm")
+    # 説明
+    box(d, 300, 420, 620, 560, [("① レーザー", 30, True, ORANGE), ("「ここは走れる」と", 24, False, DARK), ("形で確かめる", 24, False, DARK)],
+        "white", ORANGE, 16, 3)
+    box(d, 700, 420, 1060, 560, [("② 学習", 30, True, DARK), ("その場所の色を", 24, False, DARK), ("「道の色」として覚える", 24, False, DARK)],
+        "white", GRAY, 16, 3)
+    box(d, 1140, 420, 1540, 560, [("③ カメラ", 30, True, GREEN), ("同じ色の場所を、遠くまで", 24, False, DARK), ("「道」として見分ける", 24, False, DARK)],
+        "white", GREEN, 16, 3)
+    arrow(d, 626, 490, 694, 490)
+    arrow(d, 1066, 490, 1134, 490)
+    save(im, "stanley_learning.png")
+
+
+# ---------------------------------------------------------------- 19c. レースから産業へ
+def darpa_legacy():
+    im, d = canvas(640)
+    label(d, 60, 50, "レースから、自動運転の産業へ", 40)
+    cols = [(60, 520), (570, 1030), (1080, 1540)]
+    heads = [("2004〜2007年", "DARPA のレース", LGRAY, GRAY),
+             ("2009年", "Google の自動運転プロジェクト", LBLUE, BLUE),
+             ("2016年〜", "自動運転の企業", LGREEN, GREEN)]
+    for (x0, x1), (yr, name, fl, ol) in zip(cols, heads):
+        d.rounded_rectangle((x0, 96, x1, 196), 18, fill=fl, outline=ol, width=4)
+        label(d, (x0 + x1) / 2, 128, yr, 26, GRAY, False, "mm")
+        label(d, (x0 + x1) / 2, 164, name, 30, DARK, anchor="mm", width=x1 - x0 - 30)
+    for (_, a), (b, _) in zip(cols[:-1], cols[1:]):
+        arrow(d, a + 6, 146, b - 6, 146)
+    rows = [("Stanley（スタンフォード大学）", "2005年 優勝", "Thrun 氏・Montemerlo 氏が参加", "Waymo（2016年に独立）"),
+            ("Boss（カーネギーメロン大学）", "2007年 優勝", "Urmson 氏が参加", "Aurora（2017年に創業）"),
+            ("Junior（スタンフォード大学）", "2007年 2位", "Dolgov 氏が参加", "Waymo の共同 CEO に")]
+    for k, (car, res, mid, co) in enumerate(rows):
+        y0 = 226 + k * 112
+        y1 = y0 + 94
+        cy = (y0 + y1) / 2
+        (a0, a1), (b0, b1), (c0, c1) = cols
+        d.rounded_rectangle((a0, y0, a1, y1), 14, fill="white", outline=GRAY, width=3)
+        label(d, (a0 + a1) / 2, cy - 17, car, 28, DARK, anchor="mm", width=a1 - a0 - 30)
+        label(d, (a0 + a1) / 2, cy + 20, res, 24, GRAY, False, "mm")
+        d.rounded_rectangle((b0, y0, b1, y1), 14, fill="white", outline=BLUE, width=3)
+        label(d, (b0 + b1) / 2, cy, mid, 28, DARK, anchor="mm", width=b1 - b0 - 30)
+        d.rounded_rectangle((c0, y0, c1, y1), 14, fill="white", outline=GREEN, width=3)
+        label(d, (c0 + c1) / 2, cy, co, 28, DARK, anchor="mm", width=c1 - c0 - 30)
+        arrow(d, a1 + 6, cy, b0 - 6, cy, GRAY, 6, 14)
+        arrow(d, b1 + 6, cy, c0 - 6, cy, GRAY, 6, 14)
+    d.rounded_rectangle((60, 568, 1540, 620), 16, fill=LGREEN)
+    label(d, W / 2, 594, "レースで競った研究者たちが、いまのロボタクシーや自動運転トラックの開発を率いている", 28, GREEN,
+          anchor="mm", width=1440)
+    save(im, "darpa_legacy.png")
+
+
+# ---------------------------------------------------------------- 20. 2つの進め方（無人から広げる／広く始めて監視を減らす）
+def two_roads():
+    im, d = canvas(680)
+    ox, oy, tx, ty = 330, 560, 1500, 110
+    # 軸
+    arrow(d, ox, oy, tx + 30, oy, GRAY, 6, 14)
+    arrow(d, ox, oy, ox, ty - 40, GRAY, 6, 14)
+    label(d, (ox + tx) / 2, oy + 84, "走れる場所", 30, DARK, anchor="mm")
+    label(d, ox + 150, oy + 36, "限られた地域", 26, GRAY, False, "mm")
+    label(d, tx - 110, oy + 36, "どこでも", 26, GRAY, False, "mm")
+    label(d, 60, 44, "人の役割", 30, DARK)
+    label(d, ox - 24, ty + 50, "運転者なし", 26, GRAY, False, "rm")
+    label(d, ox - 24, ty + 84, "（無人）", 24, GRAY, False, "rm")
+    label(d, ox - 24, oy - 96, "運転者が監視", 26, GRAY, False, "rm")
+    label(d, ox - 24, oy - 62, "（運転支援）", 24, GRAY, False, "rm")
+    # めざす場所
+    d.rounded_rectangle((1190, ty - 4, 1530, ty + 124), 18, fill=LORANGE, outline=ORANGE, width=4)
+    label(d, 1360, ty + 38, "めざす場所", 24, GRAY, False, "mm")
+    label(d, 1360, ty + 82, "どこでも・無人", 34, ORANGE, anchor="mm")
+    # Waymo 型：無人で始めて、地域を広げる
+    wy = ty + 60
+    d.ellipse((ox + 110, wy - 22, ox + 154, wy + 22), fill=BLUE)
+    arrow(d, ox + 160, wy, 1170, wy, BLUE, 12, 22)
+    label(d, ox + 110, wy + 62, "Waymo など", 34, BLUE)
+    label(d, ox + 110, wy + 106, "限られた地域で無人から始めて、地域を広げていく", 27, DARK, False)
+    # Tesla 型：広く始めて、人の監視を減らす
+    gx = 1360
+    gy = oy - 80
+    d.ellipse((gx - 22, gy - 22, gx + 22, gy + 22), fill=GREEN)
+    arrow(d, gx, gy - 28, gx, ty + 142, GREEN, 12, 22)
+    label(d, gx - 50, gy - 60, "Tesla など", 34, GREEN, anchor="rm")
+    label(d, gx - 50, gy - 16, "広い地域の運転支援から始めて、", 27, DARK, False, "rm")
+    label(d, gx - 50, gy + 22, "人の監視を減らしていく", 27, DARK, False, "rm")
+    save(im, "two_roads.png")
+
+
+# ---------------------------------------------------------------- 21. Waymo と BEV 陣営の比較
+WAYMO_VS_BEV = [
+    ("センサー", "カメラ ＋ LiDAR ＋ レーダー", "カメラが中心（Tesla はカメラだけ）"),
+    ("地図", "走る地域を、先にくわしく地図にする", "道路の形を、カメラの映像から読みとる"),
+    ("上から見た図", "LiDAR と地図から、直接手に入る", "カメラの映像から、AI が作る（BEV）"),
+    ("始め方", "限られた地域の、無人運転から", "市販車の、運転支援から"),
+    ("広げ方", "走る都市を、1つずつ増やす", "多くの市販車のデータで、AI を育てる"),
+]
+
+
+def waymo_vs_bev():
+    rows = WAYMO_VS_BEV
+    rh = 92
+    im, d = canvas(190 + rh * len(rows) + 20)
+    lx0, lx1, mx0, mx1, rx0, rx1 = 60, 680, 700, 900, 920, 1540
+    box(d, lx0, 30, lx1, 160, [("Waymo", 44, True, BLUE), ("運転者のいないロボタクシー", 26, False, DARK)], LBLUE, BLUE)
+    box(d, rx0, 30, rx1, 160, [("Tesla など BEV 陣営", 40, True, GREEN), ("カメラと AI で、どこでも走ることをめざす", 26, False, DARK)])
+    for k, (cap, a, b) in enumerate(rows):
+        y0 = 184 + k * rh
+        y1 = y0 + rh - 14
+        cy = (y0 + y1) / 2
+        d.rounded_rectangle((lx0, y0, lx1, y1), 14, fill="white", outline=BLUE, width=3)
+        d.rounded_rectangle((rx0, y0, rx1, y1), 14, fill="white", outline=GREEN, width=3)
+        d.rounded_rectangle((mx0, y0 + 8, mx1, y1 - 8), 30, fill=LGRAY)
+        label(d, (mx0 + mx1) / 2, cy, cap, 28, DARK, anchor="mm", width=mx1 - mx0 - 20)
+        label(d, (lx0 + lx1) / 2, cy, a, 30, DARK, anchor="mm", width=lx1 - lx0 - 36)
+        label(d, (rx0 + rx1) / 2, cy, b, 30, DARK, anchor="mm", width=rx1 - rx0 - 36)
+    save(im, "waymo_vs_bev.png")
+
+
+# ---------------------------------------------------------------- 22. センサーの数（1個を1つの丸で表す）
+SENSOR_COUNTS = [
+    ("Waymo（第6世代）", BLUE, [("カメラ", 13), ("LiDAR", 4), ("レーダー", 6)]),
+    ("Tesla（FSD が使うセンサー）", GREEN, [("カメラ", 8), ("LiDAR", 0), ("レーダー", 0)]),
+]
+SENSOR_COLORS = {"カメラ": (46, 125, 50), "LiDAR": (230, 81, 0), "レーダー": (21, 101, 192)}
+
+
+def sensor_counts():
+    im, d = canvas(430)
+    panels = [(60, 780), (820, 1540)]
+    for (x0, x1), (name, col, items) in zip(panels, SENSOR_COUNTS):
+        d.rounded_rectangle((x0, 30, x1, 400), 22, fill="white", outline=col, width=4)
+        label(d, x0 + 36, 82, name, 36, col)
+        for k, (cap, n) in enumerate(items):
+            cy = 166 + k * 86
+            label(d, x0 + 36, cy, cap, 30, DARK)
+            c = SENSOR_COLORS[cap]
+            for i in range(n):
+                cx = x0 + 196 + i * 31
+                d.ellipse((cx - 12, cy - 12, cx + 12, cy + 12), fill=c)
+            if n:
+                label(d, x0 + 196 + n * 31 + 2, cy, "%d台" % n, 30, DARK)
+            else:
+                label(d, x0 + 184, cy, "使わない", 30, GRAY, False)
+    save(im, "sensor_counts.png")
+
+
+# ---------------------------------------------------------------- 23. 上から見た世界を、何から作るか
+def bev_icon(d, x0, y0, size, col):
+    """上から見た図の小さなアイコン（マス目・車線・自分の車・まわりの車）。"""
+    n = 6
+    cell = size / n
+    d.rounded_rectangle((x0, y0, x0 + size, y0 + size), 12, fill="white", outline=col, width=4)
+    for i in range(1, n):
+        d.line((x0 + i * cell, y0 + 4, x0 + i * cell, y0 + size - 4), fill=LINE, width=2)
+        d.line((x0 + 4, y0 + i * cell, x0 + size - 4, y0 + i * cell), fill=LINE, width=2)
+    for gx in (2, 4):                                   # 車線の境界
+        d.line((x0 + gx * cell, y0 + 6, x0 + gx * cell, y0 + size - 6), fill=GRAY, width=4)
+    cx, cy = x0 + size / 2, y0 + size * 0.62
+    d.rounded_rectangle((cx - cell * .32, cy - cell * .6, cx + cell * .32, cy + cell * .6), 6, fill=col)
+    for gx, gy in [(1.0, 1.4), (3.0, 1.1), (5.0, 3.3)]:  # まわりの車
+        px, py = x0 + gx * cell, y0 + gy * cell
+        d.rounded_rectangle((px - cell * .3, py - cell * .55, px + cell * .3, py + cell * .55), 6, fill=ORANGE)
+
+
+def bev_sources():
+    im, d = canvas(640)
+    # 左：Waymo
+    lx0, lx1 = 60, 780
+    d.rounded_rectangle((lx0, 30, lx1, 520), 22, fill="white", outline=BLUE, width=4)
+    label(d, lx0 + 36, 78, "Waymo", 38, BLUE)
+    label(d, lx0 + 36, 124, "距離を測り、先に作った地図と合わせる", 26, DARK, False)
+    items = [("LiDAR", "距離を直接はかる"), ("カメラ", "色・信号・標識を見る"), ("レーダー", "速度をはかる"), ("地図", "先に作っておく")]
+    for k, (a, b) in enumerate(items):
+        y0 = 168 + k * 82
+        d.rounded_rectangle((lx0 + 36, y0, lx0 + 436, y0 + 66), 14, fill=LBLUE, outline=BLUE, width=3)
+        label(d, lx0 + 56, y0 + 33, a, 27, BLUE)
+        label(d, lx0 + 176, y0 + 33, b, 24, DARK, False, width=250)
+    arrow(d, lx0 + 450, 332, lx0 + 516, 332, BLUE, 10, 18)
+    bev_icon(d, lx0 + 528, 240, 164, BLUE)
+    label(d, lx0 + 610, 438, "上から見た世界", 26, DARK, anchor="mm")
+    # 右：BEV 陣営
+    rx0, rx1 = 820, 1540
+    d.rounded_rectangle((rx0, 30, rx1, 520), 22, fill="white", outline=GREEN, width=4)
+    label(d, rx0 + 36, 78, "Tesla など BEV 陣営", 38, GREEN)
+    label(d, rx0 + 36, 124, "カメラの映像から、AI が作る", 26, DARK, False)
+    box(d, rx0 + 30, 250, rx0 + 226, 414, [("車の全周の", 26, True, DARK), ("カメラ", 30, True, GREEN), ("（映像は平面）", 22, False, GRAY)], LGREEN, GREEN, 14, 3)
+    arrow(d, rx0 + 236, 332, rx0 + 282, 332, GREEN, 10, 18)
+    box(d, rx0 + 292, 250, rx0 + 468, 414, [("AI", 34, True, GREEN), ("Transformer", 22, False, DARK), ("など", 22, False, GRAY)], LGREEN, GREEN, 14, 3)
+    arrow(d, rx0 + 478, 332, rx0 + 514, 332, GREEN, 10, 18)
+    bev_icon(d, rx0 + 524, 250, 164, GREEN)
+    label(d, rx0 + 606, 448, "上から見た世界", 26, DARK, anchor="mm")
+    label(d, rx0 + 606, 482, "（BEV 特徴量）", 22, GRAY, False, "mm")
+    # まとめ
+    d.rounded_rectangle((60, 548, 1540, 610), 16, fill=LGRAY)
+    label(d, W / 2, 579, "作り方はちがっても、「車のまわりを上から見た形でとらえて、走る経路を決める」ことは同じ", 28, DARK,
+          anchor="mm", width=1440)
+    save(im, "bev_sources.png")
+
+
 if __name__ == "__main__":
     print("説明図を生成します")
     e2e_vs_modular()
@@ -361,3 +951,19 @@ if __name__ == "__main__":
     bev_concept()
     bev_models()
     car_family()
+    dataset_contents()
+    dataset_small()
+    dataset_nuscenes_sensors()
+    dataset_nuscenes_tables()
+    dataset_nvidia_layout()
+    dataset_clip_size()
+    dataset_ladder()
+    darpa_races()
+    darpa_progress()
+    darpa_pipeline()
+    stanley_learning()
+    darpa_legacy()
+    two_roads()
+    waymo_vs_bev()
+    sensor_counts()
+    bev_sources()

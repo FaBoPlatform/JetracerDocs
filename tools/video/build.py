@@ -52,11 +52,15 @@ READINGS = {
     "Notebook": "ノートブック", "Jetson": "ジェットソン", "PWM": "ピーダブリューエム", "TRT": "ティーアールティー",
     "RC": "アールシー", "AI": "エーアイ", "LED": "エルイーディー", "SD": "エスディー", "Wi-Fi": "ワイファイ",
     "Record": "レコード", "Stop": "ストップ",
-    # 「E2E の歴史」5ページ用
+    # 「E2E自動運転の歴史」のページ用
     "Maker Faire Tokyo": "メイカーフェア・トーキョー", "Raspberry Pi": "ラズベリーパイ", "Jetson Nano": "ジェットソン・ナノ",
     "Donkey Car": "ドンキーカー", "BEVFormer": "ベブフォーマー", "Transformer": "トランスフォーマー",
     "nuScenes": "ニューシーンズ", "NVIDIA": "エヌビディア", "JetBot": "ジェットボット", "DAVE-2": "デイブ・ツー",
     "UniAD": "ユニ・エーディー", "FaBo": "ファボ", "CNN": "シーエヌエヌ", "VAD": "ブイ・エー・ディー", "BEV": "ベブ",
+    # 「データセット形式」のページ用
+    "LiDAR": "ライダー",
+    # 「DARPAグランド・チャレンジ」「Waymo と BEV 陣営」のページ用
+    "DARPA": "ダーパ", "Stanley": "スタンレー", "Waymo": "ウェイモ", "Tesla": "テスラ", "Google": "グーグル",
 }
 
 
