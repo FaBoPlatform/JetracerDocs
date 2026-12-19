@@ -66,6 +66,12 @@ body {
     /* 画面の外にあるあいだは描画を止める。Chrome では、これで中のサンプルの動きも止まる */
     content-visibility: auto;
 }
+/* BEV 編（evolution.html）は、操舵編より縦に長い。
+   いちばん高くなる UniAD と VAD の画面で、必要な高さは「幅 × 0.88 + 約575〜606px」。
+   BEVFormer や JetRacer の画面はこれより低く、余った分はサンプルの中の余白になる。 */
+.md-typeset .neural-drive.neural-drive--bev {
+    padding-top: calc(88% + 610px);
+}
 .md-typeset .neural-drive iframe {
     position: absolute;
     top: 0;

@@ -19,10 +19,10 @@ window.onload = function() {
     }
 }
 // 推論サンプル（Neural Drive）の埋め込み用。
-// サンプルの中のダイアログ（モデル解説、層の詳細）は、iframe 全体の中央に表示される。
+// サンプルの中のダイアログ（モデル解説、層の詳細、特徴量を調べる）は、iframe 全体の中央に表示される。
 // iframe は画面より縦に長くなることがあるので、そのままだとダイアログが画面の外にはみ出す。
 // そこで、いま画面に見えている範囲（上端と下端）をサンプルに渡して、その中に収まるようにする。
-// サンプルのファイル（quick/demo/neural-drive/index.html）自体は書き換えない。
+// サンプルのファイル（quick/demo/neural-drive/ の index.html と evolution.html）自体は書き換えない。
 document.addEventListener("DOMContentLoaded", function() {
     var frame = document.querySelector('.neural-drive iframe');
     if (!frame) {

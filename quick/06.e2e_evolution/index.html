@@ -1813,6 +1813,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#neural-drive-bev" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BEV と経路計画を動かしてみる
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="BEV と経路計画を動かしてみる">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#neural-drive-bev-stages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        切り替えられる4つの画面
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#neural-drive-bev-try" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        試してみること
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#nuscenes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3752,6 +3791,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#neural-drive-bev" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BEV と経路計画を動かしてみる
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="BEV と経路計画を動かしてみる">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#neural-drive-bev-stages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        切り替えられる4つの画面
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#neural-drive-bev-try" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        試してみること
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#nuscenes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4014,6 +4092,185 @@
 <p>（VAD の論文と公式リポジトリによる、nuScenes での比較）</p>
 <p>VAD は、UniAD より計画の誤差と衝突率を減らしながら、2.5倍の速さで動きました。軽量版の VAD-Tiny は 9.3倍です。実際の車に載せるには速さが欠かせないので、これは大きな前進でした。</p>
 <p><img alt="" src="../img/e2e/bev_models.png" /></p>
+<h2 id="neural-drive-bev">BEV と経路計画を動かしてみる</h2>
+<p>6台のカメラの画像から BEV 特徴量を作り、自分の車が走る経路を出すまで。その流れを、このページの上で実際に動かして見られる推論サンプル「Neural Drive」の BEV 編です。表示されると、自動で走り始めます。上に並んだ名前を押すと、JetRacer、BEVFormer、UniAD、VAD の4つの画面を切り替えられます。</p>
+<div class="neural-drive neural-drive--bev">
+  <iframe src="../demo/neural-drive/evolution.html" title="Neural Drive BEV 編：6台のカメラの画像から BEV 特徴量を作り、経路を計画するまでの推論サンプル" loading="lazy" allowfullscreen></iframe>
+</div>
+
+<p><a href="../demo/neural-drive/evolution.html" target="_blank" rel="noopener">推論サンプルを別のタブで大きく開く</a>（パソコンでは、横に広い画面で表示されます）</p>
+
+<p>最初に表示されるのは UniAD です。画面には、次のものが表示されます。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">表示</th>
+<th style="text-align: left;">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">周囲カメラ</td>
+<td style="text-align: left;">モデルに入力している、6方向（前方、右前、右後、後方、左後、左前）の画像</td>
+</tr>
+<tr>
+<td style="text-align: left;">地図</td>
+<td style="text-align: left;">まわりの 40m 四方を、真上から見た図。上が前で、中央の白い車が自分の車（画面では「自車」）。緑の線は、モデルが出した、これから2秒間に走る経路</td>
+</tr>
+<tr>
+<td style="text-align: left;">光る点の集まり</td>
+<td style="text-align: left;">ニューラルネットワークの処理。左から、CNN 特徴量、BEV 特徴量、その先の処理の順に並んでいる。強く反応しているところほど、青からオレンジ色に変わる</td>
+</tr>
+<tr>
+<td style="text-align: left;">「車 1」〜「車 5」と %</td>
+<td style="text-align: left;">自分の車が、まわりのどの車の情報を、どれくらいの割合で参照しているか（アテンションの重み）。UniAD と VAD で表示される</td>
+</tr>
+</tbody>
+</table>
+<p>次の操作で、いろいろ試せます。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">操作</th>
+<th style="text-align: left;">できること</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">上に並んだ名前を押す</td>
+<td style="text-align: left;">4つの画面を切り替える。ちがいは、下の「<a href="#neural-drive-bev-stages">切り替えられる4つの画面</a>」で説明</td>
+</tr>
+<tr>
+<td style="text-align: left;">時間のバーの下の「合流」を押す</td>
+<td style="text-align: left;">青い車が前に入ってくる場面（8秒の地点）に移り、再生が止まる。再生ボタンを押すと、また動き出す</td>
+</tr>
+<tr>
+<td style="text-align: left;">下の「左」「直進」「右」を押す</td>
+<td style="text-align: left;">道路を、そのカーブに固定する。「自動」を押すと、元の走行に戻る</td>
+</tr>
+<tr>
+<td style="text-align: left;">カメラの画像、地図、光る点、「CNN 特徴量」などの名前を押す</td>
+<td style="text-align: left;">再生が止まり、その段階で計算した値が、くわしく表示される</td>
+</tr>
+<tr>
+<td style="text-align: left;">「車 1」などの % を押す</td>
+<td style="text-align: left;">その重みを計算した様子が表示される。カーソルを合わせると、その車の位置が、地図とカメラの画像に出る</td>
+</tr>
+<tr>
+<td style="text-align: left;">「Head 1」「Head 2」を押す</td>
+<td style="text-align: left;">アテンションは2組（ヘッド）ある。表示する組を切り替える</td>
+</tr>
+<tr>
+<td style="text-align: left;">「変化量」をオンにする</td>
+<td style="text-align: left;">0.25秒前から大きく変わった点ほど、明るく光るようになる（UniAD と VAD）</td>
+</tr>
+<tr>
+<td style="text-align: left;">「過去のBEV」をオフにする</td>
+<td style="text-align: left;">0.25秒前の BEV を使わず、現在のカメラの画像だけで BEV 特徴量を作る</td>
+</tr>
+<tr>
+<td style="text-align: left;">光る点の集まりをドラッグする</td>
+<td style="text-align: left;">立体の図が回る。「視点を戻す」を押すと、元に戻る</td>
+</tr>
+<tr>
+<td style="text-align: left;">「← 操舵編」を押す</td>
+<td style="text-align: left;">ハンドル操作を出す、5つのモデルの画面に切り替わる（<a href="../02.e2e_dave2/#neural-drive">E2E 自動運転の始まり</a> のサンプルと同じモデル）。「BEV 編 →」を押すと戻る</td>
+</tr>
+<tr>
+<td style="text-align: left;">「モデル解説」（本のマーク）を押す</td>
+<td style="text-align: left;">4つの画面と、光り方の見方の説明が表示される</td>
+</tr>
+<tr>
+<td style="text-align: left;">右上の四角いマークを押す</td>
+<td style="text-align: left;">全画面で表示する。もう一度押すか、Esc キーで元に戻る</td>
+</tr>
+</tbody>
+</table>
+<h3 id="neural-drive-bev-stages">切り替えられる4つの画面</h3>
+<p>JetRacer から VAD まで、このページで説明した順に並んでいます。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">画面</th>
+<th style="text-align: left;">行っていること</th>
+<th style="text-align: left;">画面での見え方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">JetRacer</td>
+<td style="text-align: left;">前を向いた1台のカメラの画像から、進みたい点（目標点）を出す</td>
+<td style="text-align: left;">カメラ入力は1つだけ。目標点から計算した角度で、ハンドルが回る</td>
+</tr>
+<tr>
+<td style="text-align: left;">BEVFormer</td>
+<td style="text-align: left;">6台のカメラの特徴を、1枚の BEV 特徴量にまとめる</td>
+<td style="text-align: left;">地図が、BEV 特徴量の強さで色分けされる（40×40 マス。1マスは 1m 四方）</td>
+</tr>
+<tr>
+<td style="text-align: left;">UniAD</td>
+<td style="text-align: left;">BEV 特徴量をもとに、まわりの車の動きと、これからふさがれる場所を予測して、経路を計画する</td>
+<td style="text-align: left;">地図に、ふさがれると予測した場所（オレンジ色のマス）と、経路（緑の線）が出る</td>
+</tr>
+<tr>
+<td style="text-align: left;">VAD</td>
+<td style="text-align: left;">車線と、まわりの車の動きを、点の並びで表して、経路を計画する</td>
+<td style="text-align: left;">地図に、車線（青い線）、まわりの車の動きの予測（オレンジ色の線）、経路（緑の線）が出る</td>
+</tr>
+</tbody>
+</table>
+<p>BEVFormer、UniAD、VAD の3つの画面は、5台の車が走る、同じ道路の同じ場面です。画像の特徴を取り出す CNN には、JetRacer の画面のモデルの、最初の2つの畳み込み層（Conv 1〜2）を、6台のカメラすべてに使っています。</p>
+<h3 id="neural-drive-bev-try">試してみること</h3>
+<p><strong>合流の場面で、UniAD と VAD をくらべる</strong></p>
+<p>時間のバーの下にある「合流」を押すと、青い車（車 2）が自分の車の前に入ってくる場面で、再生が止まります。そのまま UniAD と VAD を切り替えると、同じ場面を、2つの方式で見くらべられます。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">見るところ</th>
+<th style="text-align: left;">走り始め（「最初から」を押したとき）</th>
+<th style="text-align: left;">合流の場面</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">地図の左上の「2秒後」（これから2秒間に進む距離）</td>
+<td style="text-align: left;">約 14m</td>
+<td style="text-align: left;">約 8m</td>
+</tr>
+<tr>
+<td style="text-align: left;">UniAD の「車 2」の %</td>
+<td style="text-align: left;">約 13%</td>
+<td style="text-align: left;">約 98%</td>
+</tr>
+<tr>
+<td style="text-align: left;">VAD の「車 2」の %</td>
+<td style="text-align: left;">約 24%</td>
+<td style="text-align: left;">約 89%</td>
+</tr>
+</tbody>
+</table>
+<p>（「Head 1」を選んでいるときの値です。ブラウザやパソコンによって、少し変わります）</p>
+<p>合流の場面では、前に入ってくる車に合わせて、進む距離を短くした経路が出ています。地図では、UniAD が「これからふさがれる場所」をオレンジ色のマスで、VAD が車線とまわりの車の動きを線で表していることも、見くらべてみてください。</p>
+<p><strong>BEVFormer で、マスを1つ選ぶ</strong></p>
+<p>BEVFormer にして、地図のマスを押すと、そのマスの BEV 特徴量を作る計算が表示されます。</p>
+<ul>
+<li>「空間アテンション」には、そのマスが写っているカメラの画像と、カメラごとの重みが出ます。上の BEVFormer の表の「空間方向のアテンション」に当たります。右ななめ前のマスは、前方と右前の2台のカメラに写るので、2台の情報を、重みを付けて合わせています。</li>
+<li>「時間アテンション」には、現在の情報と、0.25秒前の BEV を混ぜる割合が出ます。上の表の「時間方向のアテンション」に当たります。「過去のBEV」をオフにすると、現在の情報だけになります。</li>
+</ul>
+<p><strong>UniAD で、処理の名前を押す</strong></p>
+<p>UniAD にすると、光る点の上に「追跡」「地図」「動き」「占有予測」「計画 Q」「経路」の名前が出ます。上の UniAD の表の、TrackFormer、MapFormer、MotionFormer、OccFormer、Planner に当たる処理です。名前や点を押すと、その処理が計算した値を見られます。</p>
+<div class="admonition note">
+<p class="admonition-title">このサンプルのモデルについて</p>
+<p>このサンプルは、BEVFormer、UniAD、VAD の考え方を説明するための、教材用の小さなモデルです。論文の学習済みの重みや、nuScenes のデータは使っていません。サンプルが描いた合成の道路と車で、独自に学習させています。</p>
+<ul>
+<li>BEV 特徴量は、6方向の合成画像から、小さな CNN と、カメラの位置と向きから計算する投影で作ります。カメラどうしや、過去の BEV を混ぜる重みは、学習したものではなく、決まった式で計算しています。マス目も、論文の 200×200 より粗い、40×40 です。</li>
+<li>まわりの車の番号・位置・速度と、道路の形は、シミュレーターから受け取り、BEV 特徴量で位置を補正しています。カメラの画像から車を見つけて追跡する部分は、学習していません。</li>
+<li>経路は、2秒先までの6つの点です。カメラは、計画した経路にかかわらず、決まったコースを進みます。</li>
+<li>「車 1」などのアテンションの重みは、学習したモデルが、情報を混ぜるときの割合です。「どの車が原因で速度を落としたか」のような、判断の理由を表すものではありません。また、Head 1 は、学習のときに、前を走る車に注目しやすくなる手助けを加えています。</li>
+</ul>
+<p>UniAD と VAD の精度や速さのちがいは、このサンプルからは分かりません。実際の車の制御や、性能の評価には使えません。</p>
+<p>立体の図の表示には、WebGL 2 に対応したブラウザが必要です。</p>
+</div>
 <h2 id="nuscenes">データセット nuScenes</h2>
 <p>BEVFormer、UniAD、VAD は、いずれも <strong>nuScenes（ニューシーンズ）</strong> というデータセットで学習・評価されています。</p>
 <table>
@@ -4156,7 +4413,7 @@
 </tbody>
 </table>
 <h2 id="jetracer">JetRacer とのつながり</h2>
-<p>JetRacer は、カメラ1台と CNN で走る「2016〜2021年型」の E2E です。最新の自動運転 AI と比べれば、仕組みはずっとシンプルです。</p>
+<p>JetRacer は、カメラ1台と CNN で走る「2016〜2021年型」の E2E です。最新の自動運転 AI と比べれば、仕組みはずっとシンプルです。上の「<a href="#neural-drive-bev">BEV と経路計画を動かしてみる</a>」のサンプルで、JetRacer と UniAD を切り替えると、カメラ1台から目標点を出す E2E と、カメラ6台から経路を出す E2E を、見くらべられます。</p>
 <p>けれども、やっていることの骨格は変わりません。</p>
 <ol>
 <li>走らせて <strong>データを集める</strong></li>
