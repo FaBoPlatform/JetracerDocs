@@ -1737,6 +1737,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="DAVE-2 の前にあった研究">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dave" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DAVE の走行映像
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1880,6 +1897,34 @@
     
   
     E2E 自動運転の進化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07.e2e_dataset/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    E2E 自動運転のデータセット形式
   
 
     
@@ -3693,6 +3738,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="DAVE-2 の前にあった研究">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dave" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DAVE の走行映像
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -3941,7 +4003,7 @@
 <td style="text-align: left;">ニューラルネットワークで、公道を走る車を操舵できることを示した先駆けの研究。ネットワークは全結合のごく小さなものだった</td>
 </tr>
 <tr>
-<td style="text-align: left;">2004年ごろ</td>
+<td style="text-align: left;">2003〜2004年</td>
 <td style="text-align: left;">DAVE</td>
 <td style="text-align: left;">米国 DARPA のプロジェクト（DARPA Autonomous Vehicle）。<strong>RCカー</strong> を使い、障害物だらけの路地を走らせた</td>
 </tr>
@@ -3953,6 +4015,17 @@
 </tbody>
 </table>
 <p>DAVE-2 は、この DAVE の後継にあたります。E2E 自動運転の原点が RCカーだったというのは、JetRacer を使う私たちにとって面白いつながりです。</p>
+<h3 id="dave">DAVE の走行映像</h3>
+<p>DAVE は、2003年9月から2004年6月にかけて行われたプロジェクトです。ニューヨーク大学の Yann LeCun 氏と、Net-Scale Technologies の Urs Muller 氏たちが取り組みました。</p>
+<ul>
+<li>車は、全長50cmほどのオフロードの RCカー。前向きのカメラを <strong>2台</strong> 載せている</li>
+<li>人が無線で操縦し、そのときのカメラの画像と、ハンドル操作を記録する</li>
+<li>その記録をお手本に、CNN を学習させる。学習したあとは、カメラの画像だけを見て、障害物をよけながら走る</li>
+</ul>
+<p>人の運転をお手本にして、画像からハンドル操作を直接学ぶ。やっていることは、DAVE-2 や JetRacer と同じです。Urs Muller 氏は、のちに NVIDIA で DAVE-2 の開発にも加わっています。</p>
+<p>当時 DARPA でこの計画のプログラムマネージャーだった Larry Jackel 氏（DAVE-2 の論文の著者の一人）が、2016年の講演のなかで、DAVE の実際の走行映像を紹介しています。下の動画は、その場面（9分18秒ごろ）から再生されます。9分30秒ごろから、がらくたの間をぬって走る DAVE の2台のカメラの映像が、画面右側のスライドに映ります。</p>
+<p><img alt="YOUTUBE" src="oztuc4M9l3c?start=558" /></p>
+<p>講演は、このあと DAVE-2 の説明へと続きます。DAVE の映像のファイル（MPEG・WMV 形式）は、<a href="https://cs.nyu.edu/~yann/research/dave/">ニューヨーク大学の DAVE のページ</a> で公開されています。</p>
 <h2 id="_5">実際の走行映像</h2>
 <p>NVIDIA が2016年5月に公開した映像です。人の運転から学習したニューラルネットワークで走る、テスト車両が紹介されています。</p>
 <p><img alt="YOUTUBE" src="qhUvQiKec2U" /></p>
@@ -3999,6 +4072,9 @@
 <ul>
 <li><a href="https://arxiv.org/abs/1604.07316">End to End Learning for Self-Driving Cars（arXiv、2016年4月）</a></li>
 <li><a href="https://developer.nvidia.com/blog/deep-learning-self-driving-cars/">End-to-End Deep Learning for Self-Driving Cars（NVIDIA Developer Blog、2016年8月）</a></li>
+<li><a href="https://cs.nyu.edu/~yann/research/dave/">DAVE: Autonomous Off-Road Vehicle Control using End-to-End Learning（ニューヨーク大学）</a></li>
+<li><a href="https://papers.nips.cc/paper_files/paper/2005/hash/fdf1bc5669e8ff5ba45d02fded729feb-Abstract.html">Off-Road Obstacle Avoidance through End-to-End Learning（DAVE の論文、NIPS 2005）</a></li>
+<li><a href="https://www.youtube.com/watch?v=oztuc4M9l3c">End to End Learning for Self-Driving Cars（RSS 2016 ワークショップでの講演、YouTube）</a></li>
 </ul>
 
 
